@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unitco Trade</title>
+<meta name="description" content="Unitco Trade; anne, bebek ve çocuk ürünlerinden tarıma, ithalattan e-ticarete sekiz alanda faaliyet gösteren Ankara merkezli bir ithalat ve ticaret şirketidir.">
+<meta name="theme-color" content="#212322">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Unitco Trade">
+<meta property="og:description" content="Anne, bebek ve çocuk ürünlerinden tarıma, ithalattan e-ticarete sekiz alanda faaliyet gösteren ithalat ve ticaret şirketi.">
+<meta property="og:locale" content="tr_TR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kurumsal, sakin, kendinden emin; holding dili, slogan yok.
+   IDEA: değer zinciri tek bir ufuk çizgisi; altın rota tarladan kapıya yedi işi birbirine bağlar, logodaki altın nokta yükün kendisidir.
+   PICTURE: girişte dönen dünya; altında kaydırmayla ilerleyen, marka kartı gibi beyaz gök + açık gri zemin üzerinde ince siyah çizim panorama.
+   COLOUR and TYPE: Pantone 419 C #212322, 7509 C #D6A461, beyaz ve #F3F3F3. Outfit başlık, sistem fontu metin.
+   LAYOUT: giriş, kaydırmalı değer zinciri, sonra beyaz bantlar; her başlık logodaki altın noktayla biter. */
+:root{color-scheme:light dark;
+ --ink:#212322;--gold:#D6A461;
+ --bg:light-dark(#FFFFFF,#18191A);--bg2:light-dark(#F3F3F3,#202224);
+ --tx:light-dark(#212322,#E8E8E8);--mut:light-dark(#5E6063,#A6A8AA);
+ --gtx:light-dark(#7A5C2C,#D6A461);--line:light-dark(#E3E3E3,#303234);
+ --head:'Outfit',-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Helvetica,Arial,sans-serif;
+ --body:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Helvetica,Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 var(--body);overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);font-weight:600;margin:0;text-wrap:balance;letter-spacing:-.015em}
+.dot::after{content:"";display:inline-block;width:.19em;height:.19em;border-radius:50%;background:var(--gold);margin-left:.07em;vertical-align:baseline}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(64px,9vw,128px) max(5vw,20px)}
+.band.alt{background:var(--bg2)}
+.h2{font-size:clamp(32px,4.4vw,52px);line-height:1.05;margin-bottom:clamp(28px,4vw,56px)}
+.lead{font-size:clamp(19px,1.7vw,22px);line-height:1.5;max-width:34em;margin:0 0 1em}
+.mut{color:var(--mut)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:20;height:68px;display:flex;align-items:center;gap:28px;padding:0 max(5vw,20px);color:#F3F3F3;transition:background .3s,color .3s,box-shadow .3s}
+header.solid{color:var(--tx);background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);box-shadow:0 1px 0 var(--line)}
+@media (prefers-reduced-transparency:reduce){header.solid{background:var(--bg)}}
+.brand{display:flex;align-items:center;height:44px;margin-right:auto}
+.brand svg{height:25px;width:auto;display:block}
+nav.main{display:flex;gap:4px}
+nav.main a,.lang,.menu{font:500 15px/1 var(--body);text-decoration:none;padding:0 12px;height:44px;display:inline-flex;align-items:center;border-radius:22px;background:none;border:0;color:inherit;cursor:pointer}
+nav.main a:hover,.lang:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.lang{border:1px solid color-mix(in srgb,currentColor 30%,transparent);min-width:52px;justify-content:center}
+.menu{display:none}
+@media(max-width:820px){nav.main{display:none}.menu{display:inline-flex}}
+.sheet{position:fixed;inset:68px 0 auto;z-index:19;background:var(--bg);color:var(--tx);padding:8px max(5vw,20px) 24px;box-shadow:0 20px 40px rgba(0,0,0,.15);display:none}
+.sheet.open{display:block}
+.sheet a{display:flex;align-items:center;height:56px;font:600 22px/1 var(--head);text-decoration:none;border-bottom:1px solid var(--line)}
+
+/* hero */
+.hero{position:relative;height:100vh;height:100svh;min-height:620px;max-height:1000px;background:var(--ink);color:#F3F3F3;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:absolute;left:max(5vw,20px);right:max(5vw,20px);bottom:clamp(48px,9vh,110px);max-width:1240px;margin:0 auto}
+.hero h1{font-size:clamp(42px,6.6vw,92px);line-height:1.02;max-width:9.5em}
+.hero p{font-size:clamp(17px,1.5vw,20px);color:#A6A8AA;max-width:31em;margin:22px 0 32px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{font:600 16px/1 var(--body);height:50px;padding:0 24px;border-radius:25px;display:inline-flex;align-items:center;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn.p{background:var(--gold);color:var(--ink)}
+.btn.p:hover{background:#E0B377}
+.btn.s{border-color:rgba(243,243,243,.4);color:#F3F3F3}
+.btn.s:hover{background:rgba(243,243,243,.1)}
+.rise{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.ready .rise{opacity:1;transform:none}
+.ready .rise:nth-child(2){transition-delay:.12s}.ready .rise:nth-child(3){transition-delay:.24s}
+.cue{position:absolute;right:max(5vw,20px);bottom:clamp(48px,9vh,110px);font:500 14px/1 var(--body);color:#A6A8AA;text-decoration:none;display:flex;align-items:center;gap:10px;height:44px}
+.cue i{width:1px;height:28px;background:linear-gradient(#D6A461,transparent)}
+@media(max-width:760px){.hero{max-height:none}.hero .in{bottom:40px}.cue{display:none}}
+
+/* value-chain story */
+.story{--sbg:light-dark(#FFFFFF,#18191A);--sgr:light-dark(#F3F3F3,#202224);--sln:light-dark(#212322,#E8E8E8);position:relative;height:900vh;background:var(--sbg)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#world{position:absolute;inset:0;width:100%;height:100%}
+.dw{fill:none;stroke:var(--sln);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1}
+.dw.k{fill:var(--sbg)}.dw.f{stroke-opacity:.2}
+.far{fill:none;stroke:var(--sln);stroke-opacity:.16;stroke-linecap:round;stroke-linejoin:round}
+.gf{fill:#D6A461;opacity:0}
+.gr{fill:var(--sgr)}
+.scrim{position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(to top,var(--sgr) 62%,color-mix(in srgb,var(--sgr) 0%,transparent));pointer-events:none}
+.sx{position:absolute;left:max(5vw,20px);right:max(5vw,20px);bottom:clamp(100px,15vh,150px)}
+.sx .sk{margin:0 0 10px;font:600 15px/1.3 var(--body);color:var(--gtx)}
+.sx h2{font-size:clamp(34px,4.6vw,64px);line-height:1.02;color:var(--tx);max-width:11em}
+.sx .sd{margin:14px 0 0;font-size:clamp(17px,1.5vw,20px);color:var(--mut);max-width:28em}
+.sx.on h2,.sx.on .sd{animation:capin .7s cubic-bezier(.2,.7,.2,1) both}.sx.on .sd{animation-delay:.06s}
+@keyframes capin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.route{position:absolute;left:max(5vw,20px);right:max(5vw,20px);bottom:clamp(20px,4vh,40px);height:56px}
+.route .ln{position:absolute;left:0;right:0;top:21px;height:2px;background:color-mix(in srgb,var(--sln) 14%,transparent)}
+.route .fl{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--gold)}
+.route button{position:absolute;top:0;transform:translateX(-50%);height:56px;min-width:44px;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;font:500 13px/1 var(--body);color:var(--mut);white-space:nowrap}
+.route button::before{content:"";width:10px;height:10px;margin-top:17px;border-radius:50%;background:var(--sbg);border:2px solid color-mix(in srgb,var(--sln) 30%,transparent);transition:background .3s,border-color .3s}
+.route button.done::before{background:var(--gold);border-color:var(--gold)}
+.route button.on{color:var(--tx)}
+.route button:first-child{transform:none;align-items:flex-start}.route button:last-child{transform:translateX(-100%);align-items:flex-end}
+@media(max-width:760px){.route button{font-size:0}.route button.on{font-size:13px}}
+#gdot{position:absolute;background:#D6A461;display:none;pointer-events:none}
+#slogo{position:absolute;overflow:visible;color:var(--sln);pointer-events:none}
+#slogo text{opacity:0}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin:0}
+.facts div{padding:22px 0 0}
+.facts dt{font:600 clamp(38px,4.2vw,56px)/1 var(--head)}
+.facts dd{margin:8px 0 0;color:var(--mut);font-size:15px;line-height:1.35}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+.tlh{font-size:22px;margin:clamp(56px,7vw,96px) 0 28px}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(20px,3vw,40px);position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:var(--line)}
+.tl li{position:relative;padding-top:34px}
+.tl li::before{content:"";position:absolute;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.tl b{display:block;font:600 clamp(28px,3vw,38px)/1 var(--head);margin-bottom:10px}
+.tl h4{margin:0 0 8px;font:600 18px/1.3 var(--head)}
+.tl p{margin:0;color:var(--mut);font-size:16px}
+.why{margin-top:clamp(56px,7vw,96px);padding-top:clamp(28px,4vw,48px);border-top:2px solid var(--tx);display:grid;gap:8px}
+.why .wk{grid-column:1/-1;margin:0;font-weight:600;font-size:15px;color:var(--gtx)}
+.why .wt{margin:0;font:600 clamp(28px,3.4vw,44px)/1.1 var(--head);letter-spacing:-.015em;text-wrap:balance}
+.why .wb{margin:0;color:var(--mut);font-size:clamp(17px,1.5vw,19px);align-self:end}
+@media(max-width:1100px) and (min-width:821px){.tl{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:40px}.tl::before{display:none}}
+@media(max-width:820px){.tl{grid-template-columns:1fr;gap:28px}.tl::before{left:5px;right:auto;top:0;bottom:0;width:2px;height:auto}.tl li{padding:0 0 0 34px}.why{grid-template-columns:1fr}}
+
+/* areas */
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.area{background:var(--bg);border-radius:24px;padding:clamp(24px,3vw,44px);display:flex;flex-direction:column}
+.area>svg{width:100%;height:170px;margin-bottom:28px;color:var(--tx)}
+.area h3{font-size:clamp(26px,2.6vw,32px);line-height:1.15;margin-bottom:12px}
+.area .sub{margin:-4px 0 10px;font-size:15px;font-weight:600;color:var(--gtx)}
+.area p{margin:0 0 24px;color:var(--mut);font-size:16px;max-width:34em}
+.area:first-child,.area:last-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);column-gap:clamp(24px,4vw,64px);align-items:center}
+.area:first-child>svg,.area:last-child>svg{grid-row:1/span 4;grid-column:1;margin:0}
+.area:first-child>:not(svg),.area:last-child>:not(svg){grid-column:2}
+.area:first-child .links,.area:last-child .links{margin-top:0}
+.links{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+.links a{font-size:15px;font-weight:600;text-decoration:none;padding:0 8px 0 18px;height:44px;display:inline-flex;align-items:center;gap:10px;border-radius:22px;border:1px solid var(--line);transition:border-color .2s}
+.links a span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);transition:background .2s,color .2s}
+.links a:hover{border-color:var(--gold)}
+.links a:hover span{background:var(--gold);color:var(--ink)}
+.links em{font-style:normal;font-size:14px;color:var(--mut);display:inline-flex;align-items:center;height:44px}
+@media(max-width:1100px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.areas{grid-template-columns:1fr}.area>svg{height:130px;margin-bottom:20px}.area:first-child,.area:last-child{display:flex}.area:first-child>svg,.area:last-child>svg{margin-bottom:20px}}
+
+/* approach */
+.ap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.ap h3{font-size:24px;line-height:1.2;margin-bottom:12px;padding-top:24px;border-top:2px solid var(--tx)}
+.ap p{margin:0;color:var(--mut);font-size:16px}
+@media(max-width:820px){.ap{grid-template-columns:1fr}}
+
+/* contact */
+.contact{background:var(--ink);color:#F3F3F3}
+.contact .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
+.contact .h2{margin-bottom:20px}
+.contact p{color:#A6A8AA}
+.mail{font:600 clamp(24px,3vw,36px)/1.2 var(--head);word-break:break-word;margin:0 0 18px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ok{font-size:15px;color:var(--gold);min-height:1.5em}
+.addr{border-top:1px solid #3A3C3E;padding-top:22px;color:#A6A8AA;font-size:16px}
+.addr b{display:block;color:#F3F3F3;font-weight:600;margin-bottom:4px}
+.note{font-size:13px;color:#8E9093;margin-top:28px}
+@media(max-width:820px){.contact .grid{grid-template-columns:1fr}}
+footer{background:var(--ink);color:#A6A8AA;padding:28px max(5vw,20px) 40px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;border-top:1px solid #3A3C3E;padding-top:28px}
+footer svg{height:20px;width:auto;color:#F3F3F3;margin-right:auto}
+footer a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+footer a:hover{color:#F3F3F3}
+@media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}.sx.on h2,.sx.on .sd{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="mk" viewBox="0 -46 640 150">
+  <g fill="none" stroke="currentColor" stroke-width="26">
+   <path d="M13 0V50a37 37 0 0 0 74 0M87 0V100"/>
+   <path d="M135 0V100M135 50a37 37 0 0 1 74 0V100"/>
+   <path d="M257 36V100"/>
+   <path d="M316 -42V100M292 13H348"/>
+   <path d="M448.3 73.8A37 37 0 1 1 448.3 26.2"/>
+   <circle cx="528" cy="50" r="37"/>
+  </g>
+  <circle cx="257" cy="8" r="15" fill="#D6A461"/>
+  <circle cx="593" cy="87" r="13" fill="#D6A461"/>
+ </symbol>
+</svg>
+
+<header id="hd">
+ <a class="brand" href="#top" aria-label="Unitco Trade"><svg viewBox="0 -46 640 150" aria-hidden="true"><use href="#mk" x="0" y="-46" width="640" height="150"/></svg></a>
+ <nav class="main" aria-label="Ana menü">
+  <a href="#chain" data-i="nav.chain"></a><a href="#about" data-i="nav.about"></a><a href="#areas" data-i="nav.areas"></a><a href="#contact" data-i="nav.contact"></a>
+ </nav>
+ <button class="lang" id="lang" aria-label="Language">EN</button>
+ <button class="menu" id="menu" aria-expanded="false" aria-controls="sheet" data-i="nav.menu"></button>
+</header>
+<div class="sheet" id="sheet">
+ <a href="#chain" data-i="nav.chain"></a><a href="#about" data-i="nav.about"></a><a href="#areas" data-i="nav.areas"></a><a href="#approach" data-i="nav.approach"></a><a href="#contact" data-i="nav.contact"></a>
+</div>
+
+<main id="top">
+ <section class="hero" id="hero">
+  <canvas id="gc" aria-hidden="true"></canvas>
+  <div class="in">
+   <h1 class="rise dot" data-i="hero.h"></h1>
+   <p class="rise" data-i="hero.p"></p>
+   <div class="btns rise"><a class="btn p" href="#chain" data-i="hero.b1"></a><a class="btn s" href="#contact" data-i="hero.b2"></a></div>
+  </div>
+  <a class="cue" href="#chain"><i></i><span data-i="hero.cue"></span></a>
+ </section>
+
+ <section class="story" id="chain" aria-labelledby="st">
+  <div class="stage" id="stage">
+   <svg id="world" preserveAspectRatio="none" aria-hidden="true"></svg>
+   <div class="scrim" id="scrim"></div>
+   <div class="sx" id="sx"><p class="sk" data-i="chain.k"></p><h2 class="dot" id="st"></h2><p class="sd" id="sd"></p></div>
+   <div class="route" id="route"><div class="ln"><div class="fl" id="rfill"></div></div></div>
+   <div id="gdot"></div>
+   <svg id="slogo" viewBox="0 -50 640 210" aria-hidden="true">
+    <clipPath id="wipe"><rect id="wr" x="-20" y="-70" width="0" height="250"/></clipPath>
+    <g fill="none" stroke="currentColor" stroke-width="26" clip-path="url(#wipe)">
+     <path class="lt" pathLength="1" d="M13 0V50a37 37 0 0 0 74 0M87 0V100"/>
+     <path class="lt" pathLength="1" d="M135 100V0M135 50a37 37 0 0 1 74 0V100"/>
+     <path class="lt" pathLength="1" d="M257 36V100"/>
+     <path class="lt" pathLength="1" d="M316 -42V100M292 13H348"/>
+     <path class="lt" pathLength="1" d="M448.3 26.2A37 37 0 1 0 448.3 73.8"/>
+     <path class="lt" pathLength="1" d="M528 13a37 37 0 1 0 0.01 0"/>
+    </g>
+    <circle id="idot" cx="257" cy="8" r="15" fill="#D6A461" opacity="0"/>
+    <circle id="fdot" cx="593" cy="87" r="13" fill="#D6A461" opacity="0"/>
+    <text x="606" y="150" text-anchor="end" fill="#D6A461" font-family="Outfit,sans-serif" font-weight="600" font-size="30" letter-spacing="7">TRADE</text>
+   </svg>
+  </div>
+ </section>
+
+ <section class="band" id="about">
+  <div class="wrap">
+   <h2 class="h2 dot" data-i="about.h"></h2>
+   <div class="about">
+    <div><p class="lead" data-i="about.p1"></p><p class="mut" data-i="about.p2"></p></div>
+    <dl class="facts">
+     <div><dt>50+</dt><dd data-i="about.f0"></dd></div>
+     <div><dt>8</dt><dd data-i="about.f1"></dd></div>
+     <div><dt>2</dt><dd data-i="about.f2"></dd></div>
+    </dl>
+   </div>
+   <h3 class="tlh" data-i="tl.h"></h3>
+   <ol class="tl" id="tl"></ol>
+   <div class="why"><p class="wk" data-i="why.k"></p><p class="wt" data-i="why.t"></p></div>
+  </div>
+ </section>
+
+ <section class="band alt" id="areas">
+  <div class="wrap">
+   <h2 class="h2 dot" data-i="areas.h"></h2>
+   <div class="areas" id="areaList"></div>
+  </div>
+ </section>
+
+ <section class="band" id="approach">
+  <div class="wrap">
+   <h2 class="h2 dot" data-i="ap.h"></h2>
+   <div class="ap" id="apList"></div>
+  </div>
+ </section>
+
+ <section class="band contact" id="contact">
+  <div class="wrap grid">
+   <div>
+    <h2 class="h2 dot" data-i="ct.h"></h2>
+    <p class="lead" data-i="ct.p"></p>
+    <p class="mail" id="mail">info@unitcotrade.com</p>
+    <div class="row"><button class="btn p" id="copy" data-i="ct.copy"></button><a class="btn s" href="mailto:info@unitcotrade.com" data-i="ct.write"></a><span class="ok" id="ok" role="status"></span></div>
+   </div>
+   <div>
+    <div class="addr"><b data-i="ct.hq"></b><span data-i="ct.addr"></span></div>
+   </div>
+  </div>
+ </section>
+</main>
+<footer>
+ <div class="wrap">
+  <svg viewBox="0 -46 640 150" role="img" aria-label="Unitco Trade"><use href="#mk" x="0" y="-46" width="640" height="150"/></svg>
+  <a href="https://unlcommodities.com">UNL Commodities</a><a href="https://gulumogluyem.com.tr">Gülümoğlu Yem</a><a href="https://kidsnjoystore.com">Kidsnjoy</a>
+  <span data-i="ft.c"></span>
+ </div>
+</footer>
+
+<script>
+{
+const T={
+tr:{'nav.chain':'Değer zinciri','nav.about':'Hakkımızda','nav.areas':'Faaliyet alanları','nav.approach':'Yaklaşımımız','nav.contact':'İletişim','nav.menu':'Menü',
+'hero.h':'Kaynaktan rafa, tek çatı altında','hero.p':'Unitco Trade; anne, bebek ve çocuk ürünlerinden tarıma sekiz alanda faaliyet gösteren bir ticaret grubudur.','hero.b1':'Değer zincirimizi görün','hero.b2':'İletişime geçin','hero.cue':'Aşağı kaydırın',
+'chain.k':'Değer zincirimiz','chain.tag':'Tarım · Ticaret · Sanayi · İthalat · Otomotiv · Anne, Bebek ve Çocuk · Depo · E-ticaret',
+'about.h':'Hakkımızda','about.p1':'Unitco Trade, Ünal ailesinin tarım, yem ve ticaret alanındaki elli yılı aşkın deneyimi üzerine 2024’te kurulan bir ithalat ve ticaret şirketidir. Ana faaliyet alanımız Kidsnjoy markasıyla anne, bebek ve çocuk ürünleridir.','about.p2':'Gülümoğlu Yem ve UNL Commodities ile aynı aile çatısı altında; tarımdan sanayiye, ithalattan e-ticarete sekiz alanda, tarladan kapıya uzanan bir değer zincirinin içindeyiz.','about.f0':'Yıllık sektör tecrübesi','about.f1':'Faaliyet alanı','about.f2':'Tüketici markası',
+'tl.h':'Yolculuğumuz','why.k':'Neden Unitco','why.t':'Zincirin her halkasında bulunduk.',
+tl:[['1970’ler','Tarlada başlayan yolculuk','Ünal ailesinin tarımdaki yolculuğu çiftçilikle başladı; aynı yıllarda traktör alım satımı ve bayilik faaliyetleri eklendi. Bu birikim bugün tarım ve otomotiv alanlarımızda sürüyor.'],['1990’lar','Yem sektöründe deneyim','Hayvancılığın ihtiyaçlarına cevap vermek için yem üretimine adım atıldı; sektörde önemli bir deneyim ve yetkinlik kazanıldı.'],['2011','Gülümoğlu Yem','Edinilen deneyim, aileye ait yem üretim markası Gülümoğlu Yem ile kendi çatısı altında devam etti.'],['2024','Unitco Trade kuruldu','Ailenin ticaret birikimi, ithalat ve ticaret şirketi Unitco Trade ile yeni bir yapıya kavuştu.'],['2025','UNL Commodities','Tarımsal emtia ticareti için UNL Commodities kuruldu; hammaddeyi kullanan taraftan tedarik eden tarafa geçtik.'],['Bugün','Sekiz alan, tek yapı','Kidsnjoy ile anne, bebek ve çocuk ürünlerinde, UNL Commodities ile tarımsal emtia ticaretinde; sekiz alanda tek yapı altında çalışıyoruz.']],
+'areas.h':'Faaliyet alanlarımız','ap.h':'Nasıl çalışıyoruz',
+'ct.h':'Birlikte çalışalım','ct.p':'Tedarik, distribütörlük ve iş birliği talepleriniz için bize yazın.','ct.copy':'Adresi kopyala','ct.write':'E-posta gönder','ct.copied':'Kopyalandı','ct.hq':'Merkez','ct.addr':'Öğretmenler Cad. No:6, Cubes Ankara B Blok 72, Çukurambar, Ankara','ft.c':'© 2026 Unitco Trade','soon':'Site yakında',
+scenes:[['Tarım','Üreticiden başlayan tedarik'],['Ticaret','Dünya pazarlarında emtia alım satımı'],['Sanayi','Hammaddeden yem üretimine'],['İthalat','Dünyadan Türkiye’ye tüketici ürünleri'],['Otomotiv','Traktör ve tarım ekipmanları'],['Anne, Bebek ve Çocuk Ürünleri','Kidsnjoy ile ana faaliyet alanımız','Anne, bebek, çocuk'],['Depo','Perakendeye hazır stok ve dağıtım'],['E-ticaret','Siparişten kapıya teslimat']],
+areas:[['baby','Anne, Bebek ve Çocuk Ürünleri','Ana faaliyet alanımız','Kidsnjoy markamızla anne, bebek ve çocuk ürünleri ile gereçlerini tedarik ediyor ve satışa sunuyoruz.',[['Kidsnjoy','https://kidsnjoystore.com']]],
+['farm','Tarım','1970’lerden bu yana','Çiftçilikle başlayan geçmişimizle tahıl, yağlı tohum ve yem bitkilerinde üreticilerle çalışıyor, ürünü hasattan itibaren kaynağında takip ediyoruz.',[]],
+['ship','Ticaret','','Tahıl, küspe ve yem hammaddelerini dünya pazarlarından alıyor, ihtiyaç duyulan yere ulaştırıyoruz.',[['UNL Commodities','https://unlcommodities.com']]],
+['mill','Sanayi','','Çorum’daki tesisimizde büyükbaş, küçükbaş ve kanatlı yemi üretiyor, ticaretini yaptığımız hammaddeyi kendimiz işliyoruz.',[['Gülümoğlu Yem','https://gulumogluyem.com.tr']]],
+['port','İthalat','','Tüketici ürünlerini yurt dışındaki üreticilerden getiriyor, kendi markalarımızla satış kanalına ulaştırıyoruz.',[['Sipnjoy','']]],
+['tractor','Otomotiv','Traktör ve tarım ekipmanları','Traktör ve tarım ekipmanlarının ticaretini yapıyor, üreticiyi sahada ihtiyaç duyduğu makineyle buluşturuyoruz.',[]],
+['depot','Depo','','Perakende satış için stoklarımızı depomuzda tutuyor, mağazalara ve satış noktalarına dağıtıyoruz.',[]],
+['shop','E-ticaret','','Ürünlerimizi çevrim içi satış kanallarında sunuyor, siparişi depodan müşterinin kapısına ulaştırıyoruz.',[]]],
+ap:[['Kaynağı yakından tanırız','Çalıştığımız üreticileri ziyaret eder, numune ve belgeleri sevkiyattan önce kontrol ederiz.'],['Süreci tek elden yürütürüz','Sözleşme, lojistik ve gümrük aynı ekipte; muhatabınız baştan sona değişmez.'],['Uzun vadeli çalışırız','Tek seferlik işlemler yerine, iş ortaklarımızla her sezon birlikte büyüyen ilişkiler kurarız.']]},
+en:{'nav.chain':'Value chain','nav.about':'About','nav.areas':'What we do','nav.approach':'Our approach','nav.contact':'Contact','nav.menu':'Menu',
+'hero.h':'From source to shelf, under one roof','hero.p':'Unitco Trade is a trading group active in eight areas, from mother, baby and kids products to agriculture.','hero.b1':'See our value chain','hero.b2':'Get in touch','hero.cue':'Scroll down',
+'chain.k':'Our value chain','chain.tag':'Agriculture · Trade · Industry · Imports · Automotive · Mother, Baby & Kids · Warehousing · E-commerce',
+'about.h':'About us','about.p1':'Unitco Trade is an import and trading company founded in 2024 on the Ünal family’s more than fifty years in agriculture, animal feed and trade. Our core business is mother, baby and kids products under the Kidsnjoy brand.','about.p2':'Under the same family roof as Gülümoğlu Yem and UNL Commodities, we work across eight areas, from agriculture and industry to imports and e-commerce, in a value chain that runs from field to door.','about.f0':'Years of industry experience','about.f1':'Business areas','about.f2':'Consumer brands',
+'tl.h':'Our journey','why.k':'Why Unitco','why.t':'We have stood at every link of the chain.',
+tl:[['1970s','Rooted in the field','The Ünal family’s journey in agriculture began with farming; in the same decade it added tractor trading and dealerships. That experience continues today in our agriculture and automotive businesses.'],['1990s','Experience in feed','The family moved into feed production to meet the needs of livestock farming, building real expertise in the sector.'],['2011','Gülümoğlu Yem','That experience continued under the family’s own feed brand, Gülümoğlu Yem.'],['2024','Unitco Trade founded','The family’s trading experience took a new shape with the founding of Unitco Trade, an import and trading company.'],['2025','UNL Commodities','UNL Commodities was founded for agricultural commodity trade, moving us from the side that uses raw materials to the side that supplies them.'],['Today','Eight areas, one structure','With Kidsnjoy in mother, baby and kids products and UNL Commodities in agricultural commodity trade, we work across eight areas under one structure.']],
+'areas.h':'What we do','ap.h':'How we work',
+'ct.h':'Let’s work together','ct.p':'Write to us about sourcing, distribution and partnership requests.','ct.copy':'Copy address','ct.write':'Send email','ct.copied':'Copied','ct.hq':'Head office','ct.addr':'Öğretmenler Cad. No:6, Cubes Ankara B Blok 72, Çukurambar, Ankara, Türkiye','ft.c':'© 2026 Unitco Trade','soon':'Website coming soon',
+scenes:[['Agriculture','Supply that starts with the grower'],['Trade','Commodity trading across world markets'],['Industry','From raw material to feed production'],['Imports','Consumer goods from the world to Türkiye'],['Automotive','Tractors and farm equipment'],['Mother, Baby & Kids Products','Our core business, with Kidsnjoy','Mother, baby & kids'],['Warehousing','Retail-ready stock and distribution'],['E-commerce','From order to doorstep']],
+areas:[['baby','Mother, Baby & Kids Products','Our core business · juvenile products','Under our Kidsnjoy brand we source and sell products and gear for mothers, babies and children.',[['Kidsnjoy','https://kidsnjoystore.com']]],
+['farm','Agriculture','Since the 1970s','Drawing on roots in farming, we work with growers of grains, oilseeds and feed crops, following the product at its source from harvest onward.',[]],
+['ship','Trade','','We buy grains, oilseed meals and feed ingredients on world markets and deliver them where they are needed.',[['UNL Commodities','https://unlcommodities.com']]],
+['mill','Industry','','At our plant in Çorum we produce cattle, sheep and poultry feed, processing the raw materials we trade ourselves.',[['Gülümoğlu Yem','https://gulumogluyem.com.tr']]],
+['port','Imports','','We bring consumer products from manufacturers abroad and take them to market under our own brands.',[['Sipnjoy','']]],
+['tractor','Automotive','Tractors and farm equipment','We trade tractors and farm equipment, matching growers with the machinery they need in the field.',[]],
+['depot','Warehousing','','We hold retail stock in our warehouse and distribute it to stores and points of sale.',[]],
+['shop','E-commerce','','We offer our products through online sales channels and deliver each order from our warehouse to the customer’s door.',[]]],
+ap:[['We know the source','We visit the producers we work with and check samples and documents before shipment.'],['One team, start to finish','Contracts, logistics and customs sit in one team; your contact stays the same throughout.'],['We work for the long term','Rather than one-off deals, we build relationships that grow with our partners season after season.']]}};
+
+/* card illustrations: same line language as the value chain */
+const ST='fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"',BG='style="fill:var(--bg)"';
+const ICON={
+farm:'<svg viewBox="0 0 320 170" aria-hidden="true"><g '+ST+'><path d="M10 120H310"/>'+[-4,-3,-2,-1,0,1,2,3,4].map(i=>'<path opacity=".35" d="M'+(160+i*14)+' 120L'+(160+i*60)+' 170"/>').join('')+[60,92,124,156].map((x,j)=>{const h=70+j%2*14,t=120-h;let d='M'+x+' 120V'+(t-14);for(let g=0;g<4;g++){const y=t+g*9,k=g%2?1:-1;d+='M'+x+' '+y+'Q'+(x+k*9)+' '+(y-2)+' '+(x+k*7)+' '+(y-12)+'Q'+(x+k*2)+' '+(y-8)+' '+x+' '+y}return '<path d="'+d+'"/>'}).join('')+'</g><circle cx="236" cy="72" r="16" fill="#D6A461"/></svg>',
+ship:'<svg viewBox="0 0 320 170" aria-hidden="true"><g '+ST+'><path d="M10 118H310"/><path d="M40 104H270L288 94L278 132H50Z"/><path d="M50 104V66H86V104M58 66V54H70V66"/>'+[0,1,2].map(i=>'<path d="M'+(132+i*46)+' 104V78L'+(150+i*46)+' 86"/>').join('')+'<path opacity=".35" d="M20 140h24M70 140h24M130 140h24M196 140h24M256 140h24M40 156h34M120 156h34M210 156h34"/></g>'+[0,1,2,3].map(i=>'<rect x="'+(100+i*42)+'" y="96" width="30" height="8" fill="#D6A461"/>').join('')+'</svg>',
+mill:'<svg viewBox="0 0 320 170" aria-hidden="true"><g '+ST+'><path d="M10 140H310"/>'+[0,1,2].map(i=>{const x=40+i*34;return '<path d="M'+x+' 140V56L'+(x+14)+' 44L'+(x+28)+' 56V140M'+x+' 84H'+(x+28)+'M'+x+' 112H'+(x+28)+'"/>'}).join('')+'<path d="M150 140V30H198V140M160 54H188M160 74H188M160 94H188"/><path d="M198 140V88L226 76V88L254 76V88L282 76V140"/><path d="M122 46L150 36"/></g><circle cx="174" cy="18" r="7" fill="#D6A461"/></svg>',
+port:'<svg viewBox="0 0 320 170" aria-hidden="true"><g '+ST+'><path d="M10 130H310"/><path d="M96 130V40M150 130V40M30 40H190M96 40L123 14L150 40M123 14L30 40M123 14L190 40M96 92L150 70M96 70L150 92"/><path d="M60 40V70"/>'+[[200,94],[240,94],[280,94],[220,58],[260,58]].map(c=>'<rect x="'+c[0]+'" y="'+c[1]+'" width="38" height="34" rx="2"/>').join('')+'</g><rect x="42" y="70" width="36" height="22" rx="2" fill="#D6A461"/></svg>',
+tractor:'<svg viewBox="0 0 320 170" aria-hidden="true"><g '+ST+'><path d="M10 130H310"/><path d="M20 120H72L80 104M30 120V132M46 120V132M62 120V132"/><path '+BG+' d="M96 82V36H150V82"/><path d="M88 36H158M104 44H142V80"/><path '+BG+' d="M150 82H236Q244 82 244 90V110H150Z"/><path d="M212 82V60"/><circle '+BG+' cx="122" cy="100" r="30"/><circle cx="122" cy="100" r="10"/><circle '+BG+' cx="222" cy="114" r="16"/><circle cx="222" cy="114" r="5"/></g><circle cx="123" cy="29" r="5" fill="#D6A461"/></svg>',
+depot:'<svg viewBox="0 0 320 170" aria-hidden="true"><g '+ST+'><path d="M10 140H310"/><path d="M30 140V62L150 34L270 62V140"/><path d="M56 140V78M110 140V78M164 140V78M56 112H164M56 80H164"/><path d="M64 112V94H86V112M118 112V96H140V112M64 140V122H86V140M118 80V64H140V80"/><path d="M220 140V92M226 132H262V112H248L242 98H226"/><path d="M220 134H194"/><circle '+BG+' cx="234" cy="136" r="6"/><circle '+BG+' cx="256" cy="136" r="6"/></g><rect x="195" y="110" width="24" height="22" rx="2" fill="#D6A461"/></svg>',
+baby:'<svg viewBox="0 0 320 170" aria-hidden="true"><g '+ST+'><path d="M10 140H310"/><path d="M30 140V40H190V140M50 128V70H130V128M144 140V76H176V140M54 100H126"/><path d="M30 40L40 56L50 40L60 56L70 40L80 56L90 40L100 56L110 40L120 56L130 40L140 56L150 40L160 56L170 40L180 56L190 40"/><path '+BG+' d="M206 100H274Q274 124 252 124H228Q206 124 206 100Z"/><path d="M274 100L290 76H300M224 124L216 132M262 124L270 132"/><circle '+BG+' cx="216" cy="132" r="8"/><circle '+BG+' cx="270" cy="132" r="8"/><path d="M62 100V86H78V100M92 100V80H104V100"/></g><path d="M206 100A36 36 0 0 1 242 64V100Z" fill="#D6A461"/></svg>',
+shop:'<svg viewBox="0 0 320 170" aria-hidden="true"><g '+ST+'><path d="M10 150H310"/><path d="M110 20H170Q182 20 182 32V138Q182 150 170 150H110Q98 150 98 138V32Q98 20 110 20Z"/><path d="M108 40H136V70H108ZM144 40H172V70H144ZM108 78H136V108H108Z"/><path d="M220 150V112H272V150ZM220 124H272"/></g><rect x="144" y="78" width="28" height="30" rx="2" fill="#D6A461"/><rect x="108" y="120" width="64" height="14" rx="7" fill="#D6A461"/></svg>'};
+
+const $=s=>document.querySelector(s),root=document.documentElement;
+let lang='tr';try{lang=localStorage.getItem('ut-lang')||'tr'}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arrow='<svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+let cur=-1;
+function setScene(i){if(i===cur||!T[lang].scenes[i])return;cur=i;const s=T[lang].scenes[i],sx=$('#sx');sx.classList.remove('on');void sx.offsetWidth;$('#st').textContent=s[0];$('#sd').textContent=s[1];sx.classList.add('on');$('#route').querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-current',j===i?'step':'false')})}
+function render(){
+ const L=T[lang];root.lang=lang;
+ document.querySelectorAll('[data-i]').forEach(el=>{const v=L[el.dataset.i];if(v!=null)el.textContent=v});
+ $('#lang').textContent=lang==='tr'?'EN':'TR';$('#lang').setAttribute('aria-label',lang==='tr'?'Switch to English':'Türkçeye geç');
+ $('#areaList').innerHTML=L.areas.map(a=>'<article class="area">'+ICON[a[0]]+'<h3>'+esc(a[1])+'</h3>'+(a[2]?'<p class="sub">'+esc(a[2])+'</p>':'')+'<p>'+esc(a[3])+'</p>'+(a[4].length?'<div class="links">'+a[4].map(l=>l[1]?'<a href="'+esc(l[1])+'">'+esc(l[0])+'<span>'+arrow+'</span></a>':'<em>'+esc(l[0])+' · '+esc(L.soon)+'</em>').join('')+'</div>':'')+'</article>').join('');
+ $('#tl').innerHTML=L.tl.map(t=>'<li><b>'+esc(t[0])+'</b><h4>'+esc(t[1])+'</h4><p>'+esc(t[2])+'</p></li>').join('');
+ $('#apList').innerHTML=L.ap.map(a=>'<div><h3>'+esc(a[0])+'</h3><p>'+esc(a[1])+'</p></div>').join('');
+ const rt=$('#route');rt.querySelectorAll('button').forEach(b=>b.remove());
+ L.scenes.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=s[2]||s[0];b.style.left=(i/7*100)+'%';b.dataset.n=i;rt.appendChild(b)});
+ const c=cur;cur=-1;setScene(c<0?0:c);
+}
+render();
+$('#lang').addEventListener('click',()=>{lang=lang==='tr'?'en':'tr';try{localStorage.setItem('ut-lang',lang)}catch(e){}render()});
+const menu=$('#menu'),sheet=$('#sheet');
+menu.addEventListener('click',()=>{const o=sheet.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+sheet.addEventListener('click',e=>{if(e.target.closest('a')){sheet.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#mail').textContent);$('#ok').textContent=T[lang]['ct.copied']}catch(e){const r=document.createRange();r.selectNodeContents($('#mail'));const s=getSelection();s.removeAllRanges();s.addRange(r)}});
+
+const hd=$('#hd'),hero=$('#hero');
+const onScroll=()=>hd.classList.toggle('solid',scrollY>hero.offsetHeight-80||sheet.classList.contains('open'));
+addEventListener('scroll',onScroll,{passive:true});menu.addEventListener('click',onScroll);onScroll();
+requestAnimationFrame(()=>document.body.classList.add('ready'));
+
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DPR=Math.min(devicePixelRatio||1,2);
+const clamp=x=>x<0?0:x>1?1:x,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,lerp=(a,b,t)=>a+(b-a)*t;
+
+/* ---------- hero globe ---------- */
+const gc=$('#gc'),gx=gc.getContext('2d');let GW=0,GH=0;
+const rad=Math.PI/180,HUB=[36.8,34.6];
+const ORIG=[[44.7,37.8],[44.2,28.6],[45.5,9.2],[-23.9,-46.3],[-32.9,-60.6],[31.2,121.5],[22.3,114.2],[19,72.8],[29.9,-90.1]];
+const vec=(la,lo)=>[Math.cos(la*rad)*Math.cos(lo*rad),Math.cos(la*rad)*Math.sin(lo*rad),Math.sin(la*rad)];
+const ROUTES=ORIG.map((o,ri)=>{const a=vec(o[0],o[1]),b=vec(HUB[0],HUB[1]);const om=Math.acos(Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2])));const pts=[];for(let i=0;i<=60;i++){const t=i/60,s=Math.sin(om),k1=Math.sin((1-t)*om)/s,k2=Math.sin(t*om)/s,h=1+Math.min(.1,om*.05)*Math.sin(Math.PI*t);pts.push([(a[0]*k1+b[0]*k2)*h,(a[1]*k1+b[1]*k2)*h,(a[2]*k1+b[2]*k2)*h])}return {pts,src:a,ph:ri/ORIG.length}});
+function gsize(){const r=gc.getBoundingClientRect();GW=r.width;GH=r.height;gc.width=GW*DPR;gc.height=GH*DPR}
+function proj(v,l0,p0,R,cx,cy){const cl=Math.cos(l0),sl=Math.sin(l0),cp=Math.cos(p0),sp=Math.sin(p0);
+ const x1=v[0]*cl+v[1]*sl,y1=-v[0]*sl+v[1]*cl,z1=v[2],depth=x1*cp+z1*sp,up=-x1*sp+z1*cp;
+ return [cx+y1*R,cy-up*R,depth>0||(y1*y1+up*up)>1,depth]}
+function globe(t){
+ const W=GW,H=GH,m=W<760;gx.setTransform(DPR,0,0,DPR,0,0);gx.clearRect(0,0,W,H);
+ const R=m?Math.min(W*.6,H*.3):Math.min(W*.36,H*.6),cx=m?W*.5:W*.7,cy=m?H*.37:H*.5;
+ const l0=(28+38*Math.sin(t/26000))*rad,p0=24*rad;
+ const g=gx.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);g.addColorStop(0,'#303235');g.addColorStop(1,'#1B1C1D');
+ gx.fillStyle=g;gx.beginPath();gx.arc(cx,cy,R,0,7);gx.fill();
+ gx.strokeStyle='rgba(243,243,243,.10)';gx.lineWidth=1;
+ const line=(fn,n)=>{gx.beginPath();let pen=false;for(let i=0;i<=n;i++){const p=proj(fn(i/n),l0,p0,R,cx,cy);if(p[3]>0){pen?gx.lineTo(p[0],p[1]):gx.moveTo(p[0],p[1]);pen=true}else pen=false}gx.stroke()};
+ for(let lo=-180;lo<180;lo+=20)line(u=>vec(-90+180*u,lo),60);
+ for(let la=-60;la<=60;la+=20)line(u=>vec(la,-180+360*u),120);
+ gx.strokeStyle='rgba(243,243,243,.22)';gx.beginPath();gx.arc(cx,cy,R,0,7);gx.stroke();
+ ROUTES.forEach(r=>{
+  gx.strokeStyle='rgba(214,164,97,.6)';gx.lineWidth=1.3;gx.beginPath();let pen=false;
+  const P=r.pts.map(v=>proj(v,l0,p0,R,cx,cy));
+  P.forEach(p=>{if(p[2]){pen?gx.lineTo(p[0],p[1]):gx.moveTo(p[0],p[1]);pen=true}else pen=false});gx.stroke();
+  const s=proj(r.src,l0,p0,R,cx,cy);if(s[3]>0){gx.fillStyle='rgba(214,164,97,.85)';gx.beginPath();gx.arc(s[0],s[1],2.4,0,7);gx.fill()}
+  if(!RM)for(let k=0;k<2;k++){const u=((t/9000)+r.ph+k*.5)%1,p=P[Math.floor(u*(P.length-1))];if(p[2]){gx.fillStyle='#D6A461';gx.beginPath();gx.arc(p[0],p[1],3,0,7);gx.fill()}}
+ });
+ const h=proj(vec(HUB[0],HUB[1]),l0,p0,R,cx,cy);
+ if(h[3]>0){const pu=RM?0:(t%2400)/2400;gx.strokeStyle='rgba(214,164,97,'+(1-pu)*.7+')';gx.lineWidth=1.5;gx.beginPath();gx.arc(h[0],h[1],6+pu*22,0,7);gx.stroke();gx.fillStyle='#D6A461';gx.beginPath();gx.arc(h[0],h[1],6,0,7);gx.fill()}
+ const sc=m?gx.createLinearGradient(0,H*.5,0,H):gx.createLinearGradient(0,0,W*.72,0);
+ sc.addColorStop(0,m?'rgba(33,35,34,0)':'rgba(33,35,34,.92)');sc.addColorStop(m?.35:.55,'rgba(33,35,34,'+(m?.85:.8)+')');sc.addColorStop(1,m?'rgba(33,35,34,.95)':'rgba(33,35,34,0)');
+ gx.fillStyle=sc;gx.fillRect(0,0,W,H);
+}
+gsize();
+let heroOn=true;const io=new IntersectionObserver(e=>{heroOn=e[0].isIntersecting});io.observe(hero);
+(function loop(t){if(heroOn)globe(t);if(!RM)requestAnimationFrame(loop)})(performance.now());
+
+/* ---------- value chain: one continuous, scroll-scrubbed panorama ---------- */
+const story=$('#chain'),stage=$('#stage'),world=$('#world'),HZ=620;
+const X=[0,1500,3000,4500,6000,7500,9000,10580],CAM0=-700,P_IN=.04,P_CAM=.82,P_LOGO0=.85,P_LOGO1=.97;
+let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const out=[];
+const P=(d,ax,c)=>out.push('<path class="dw'+(c?' '+c:'')+'" pathLength="1" d="'+d+'" data-x="'+ax+'"/>');
+const G=(d,ax)=>out.push('<path class="gf" d="'+d+'" data-x="'+ax+'" data-f="1"/>');
+const circ=(x,y,r)=>'M'+(x-r)+' '+y+'a'+r+' '+r+' 0 1 0 '+2*r+' 0a'+r+' '+r+' 0 1 0 '+(-2*r)+' 0';
+const waves=(a,b)=>{for(let k=0;k<6;k++){const y=HZ+30+k*30+k*k*12,st=70+k*42,ln=24+k*16;let d='';for(let x=a+k*19;x<b;x+=st)d+='M'+x+' '+y+'h'+ln;P(d,a+k*60,'f')}};
+// ground + far parallax layer (hills, trees, turbines, city)
+out.push('<rect class="gr" x="-4000" y="'+HZ+'" width="18000" height="2400"/>');
+let far='';
+{let d='M-3000 '+HZ;for(let x=-3000;x<=8000;x+=40){const y=HZ-22-18*Math.sin(x/430)-12*Math.sin(x/170+1.3);d+='L'+x+' '+y.toFixed(1)}far+='<path d="'+d+'"/>'}
+for(let x=-1400;x<900;x+=110+rnd()*90){const h=26+rnd()*18,y=HZ-30;far+='<path d="M'+x.toFixed(0)+' '+y+'v-'+h.toFixed(0)+'"/><circle cx="'+x.toFixed(0)+'" cy="'+(y-h-10).toFixed(0)+'" r="'+(10+rnd()*6).toFixed(1)+'"/>'}
+for(let i=0;i<4;i++){const x=1150+i*230,y=HZ-40,h=150+i%2*30;far+='<path d="M'+x+' '+y+'V'+(y-h)+'M'+x+' '+(y-h)+'l0 -58M'+x+' '+(y-h)+'l50 30M'+x+' '+(y-h)+'l-50 30"/>'}
+{let x=2700;while(x<4900){const w=50+rnd()*60,h=60+rnd()*140;far+='<path d="M'+x.toFixed(0)+' '+(HZ-34)+'V'+(HZ-34-h).toFixed(0)+'H'+(x+w).toFixed(0)+'V'+(HZ-34)+'"/>';x+=w+8+rnd()*30}}
+out.push('<g id="far" class="far">'+far+'</g>');
+out.push('<path class="dw" style="stroke-dashoffset:0" d="M-4000 '+HZ+'H14000"/>');
+// 1 Tarım
+for(let i=-7;i<=7;i++)P('M'+i*28+' '+HZ+'L'+i*330+' 1700',-500+Math.abs(i)*25,'f');
+for(let j=0;j<15;j++){const x=-600+j*50+rnd()*14,h=130+rnd()*95,sw=(rnd()-.5)*34,tx=x+sw,ty=HZ-h;let d='M'+x+' '+HZ+'Q'+(x+sw*.3)+' '+(HZ-h*.5)+' '+tx+' '+ty;for(let g=0;g<5;g++){const yy=ty-g*13,s2=g%2?1:-1;d+='M'+tx+' '+yy+'Q'+(tx+s2*13)+' '+(yy-3)+' '+(tx+s2*9)+' '+(yy-17)+'Q'+(tx+s2*2)+' '+(yy-11)+' '+tx+' '+yy+'M'+(tx+s2*9)+' '+(yy-17)+'L'+(tx+s2*14)+' '+(yy-34)}d+='M'+tx+' '+ty+'V'+(ty-62);P(d,x)}
+G(circ(330,505,40),420);P(circ(330,505,64),380,'g');
+// 2 Ticaret
+waves(600,2400);
+out.push('<g id="ship">');
+P('M1160 585H1800L1842 564L1814 646H1182Z',1120,'k');
+P('M1180 585V505H1270V585M1162 520H1290M1200 505V476H1228V505',1180,'k');
+for(let i=0;i<5;i++)G('M'+(1310+i*95)+' 585V570H'+(1380+i*95)+'V585Z',1400+i*90);
+for(let i=0;i<4;i++)P('M'+(1395+i*95)+' 585V526L'+(1437+i*95)+' 546',1380+i*90);
+out.push('</g>');
+// 3 Sanayi
+for(let i=0;i<4;i++){const x=2560+i*78;P('M'+x+' '+HZ+'V380L'+(x+32)+' 350L'+(x+64)+' 380V'+HZ,x-40,'k');P('M'+x+' 440h64M'+x+' 500h64M'+x+' 560h64',x+40)}
+P('M2920 '+HZ+'V290H3040V'+HZ,2880,'k');P('M2906 290H3054M2940 290V268H3020V290',2960);
+P([0,1,2,3,4,5].map(r=>'M2945 '+(326+r*46)+'h70').join(''),2980);
+P('M2826 352L2920 312',2900);
+P('M3040 '+HZ+'V470L3110 440V470L3180 440V470L3250 440V470L3320 440V'+HZ+'M3150 '+HZ+'V560H3210V'+HZ,3030,'k');
+G(circ(2980,250,9),3080);
+P('M3380 '+HZ+'L3720 1700M3450 '+HZ+'L4150 1700',3300,'f');
+// 4 İthalat
+waves(3500,4230);
+P('M3830 592H4200L4212 604L4198 646H3842Z',3760,'k');
+P('M3870 592V554H3960V592M3960 592V554H4050V592M3915 554V516H4005V554',3820);
+P('M4240 '+HZ+'V668H5150',4200);
+P('M4300 '+HZ+'V300M4440 '+HZ+'V300',4220);P('M4300 470L4440 390M4300 390L4440 470',4300);
+P('M4030 300H4570',4150);P('M4300 300L4370 214L4440 300M4370 214L4030 300M4370 214L4570 300',4260);
+for(let c=0;c<4;c++)for(let r=0;r<3-(c===3?1:0);r++){const x=4620+c*96,y=HZ-38*(r+1);P('M'+x+' '+y+'h92v36h-92ZM'+(x+23)+' '+(y+6)+'v24M'+(x+46)+' '+(y+6)+'v24M'+(x+69)+' '+(y+6)+'v24',4480+c*60+r*30,'k')}
+out.push('<path id="cab" class="dw" style="stroke-dashoffset:0;opacity:0" d=""/><rect id="trol" width="30" height="10" style="fill:var(--sln);opacity:0"/><rect id="box" class="gf" width="90" height="38" rx="3" data-x="3880" data-f="1"/>');
+// 5 Otomotiv: tractor and farm equipment at the dealer
+P('M5640 '+HZ+'V400H6360V'+HZ+'M5620 400H6380',5560,'f');
+P([5730,5820,5910,6000,6090,6180,6270].map(x=>'M'+x+' 400V'+HZ).join(''),5640,'f');
+out.push('<g id="trac">');
+P('M5640 590H5776L5800 548M5660 590V612M5690 590V612M5720 590V612M5750 590V612',5600);
+P('M5848 500V392H5972V500',5640,'k');P('M5836 392H5984M5862 404H5958V494',5680);
+P('M5972 500H6150Q6166 500 6166 516V560H5972Z',5700,'k');P('M6080 500V452M6074 452H6086M6120 512V548M6140 512V548',5760);
+P(circ(5910,548,72),5720,'k');P(circ(5910,548,52)+circ(5910,548,18),5780);
+P(circ(6118,584,36),5760,'k');P(circ(6118,584,12),5800);
+G(circ(5910,384,7),5860);
+out.push('</g>');
+// 6 Anne, Bebek ve Çocuk: Kidsnjoy store with a pram
+P('M7120 '+HZ+'L6900 1700M7680 '+HZ+'L7900 1700',6960,'f');
+P('M7150 '+HZ+'V420H7650V'+HZ,7080,'k');
+P('M7150 420'+[...Array(20)].map((_,i)=>'L'+(7162.5+i*25)+' '+(i%2?420:446)).join('')+'L7650 420',7120);
+P('M7190 600V490H7470V600ZM7520 '+HZ+'V500H7600V'+HZ+'M7200 545H7460M7200 575H7460',7160);
+P('M7214 545V523H7238V545M7256 545V515H7272V545M7300 545V527H7330V545M7360 545V519H7376V545M7404 545V525H7436V545M7224 575V555H7250V575M7290 575V561H7322V575M7380 575V553H7400V575',7200);
+out.push('<text class="gf" data-x="7240" data-f="1" x="7400" y="404" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="600" font-size="40" style="fill:var(--sln)">kidsnjoy</text>');
+out.push('<g id="pram">');
+P('M7690 552H7810Q7810 590 7772 590H7728Q7690 590 7690 552Z',7300,'k');
+P('M7810 552L7836 512H7852M7720 590L7710 604M7780 590L7792 604',7340);
+P(circ(7710,606,14)+circ(7792,606,14),7360,'k');
+G('M7690 552A62 62 0 0 1 7752 490V552Z',7380);
+out.push('</g>');
+out.push('<g transform="translate(1500 0)">');
+// 7 Depo
+P('M7260 '+HZ+'L6960 1700M7740 '+HZ+'L8040 1700',8560,'f');
+P('M7100 '+HZ+'V430L7500 368L7900 430V'+HZ,8540,'k');
+P('M7160 '+HZ+'V455M7280 '+HZ+'V455M7400 '+HZ+'V455M7520 '+HZ+'V455',8620);
+P('M7160 560H7520M7160 505H7520M7160 455H7520',8680);
+[[0,0],[0,1],[1,0],[1,2],[2,1],[2,0],[0,2]].forEach((b,i)=>{const x=7160+b[0]*120+14+(i%2)*46,y=[620,560,505][b[1]];P('M'+x+' '+y+'V'+(y-34)+'H'+(x+44)+'V'+y,8700+i*30,'k')});
+out.push('<g id="fk">');
+P('M7700 '+HZ+'V498M7708 604H7790V566H7762L7750 534H7712V604',8880,'k');
+P(circ(7725,608,12)+circ(7775,608,12),8920,'k');
+out.push('<g id="fork">');P('M7700 612H7652',8940);G('M7654 610V576H7698V610Z',8940);out.push('</g></g>');
+// 8 E-ticaret
+P('M8742 300H8858Q8880 300 8880 322V598Q8880 '+HZ+' 8858 '+HZ+'H8742Q8720 '+HZ+' 8720 598V322Q8720 300 8742 300Z',10140,'k');
+P('M8734 330H8866V590H8734ZM8780 315H8820',10180);
+P('M8746 344H8796V400H8746ZM8804 344H8854V400H8804ZM8746 408H8796V464H8746ZM8804 408H8854V464H8804ZM8746 478H8784M8804 478H8842',10220);
+G('M8804 344H8854V400H8804Z',10340);G('M8752 536H8848Q8858 536 8858 546V552Q8858 562 8848 562H8752Q8742 562 8742 552V546Q8742 536 8752 536Z',10400);
+out.push('<g id="van">');
+P('M8910 605V535H9030V605ZM9030 605V556H9060L9084 584V605H9030M9036 562H9058L9074 582H9036Z',10260,'k');
+P(circ(8935,610,13)+circ(9058,610,13),10300,'k');
+G(circ(8970,570,8),10340);
+out.push('</g>');
+P('M9350 '+HZ+'V520L9430 460L9510 520V'+HZ+'M9410 '+HZ+'V572H9446V'+HZ+'M9364 540H9392V566H9364Z',10600,'k');
+out.push('<rect id="parcel" x="9372" y="596" width="30" height="24" rx="2" style="fill:#D6A461;opacity:0"/>');
+out.push('</g>');
+// the gold route that ties the chain together
+out.push('<path id="gr" pathLength="1" d="M-900 642H10887" style="fill:none;stroke:#D6A461;stroke-dasharray:1 1;stroke-dashoffset:1"/><circle id="gh" r="6" cy="642" style="fill:#D6A461"/>');
+world.innerHTML=out.join('');
+
+const DR=[...world.querySelectorAll('[data-x]')].map(el=>({el,x:+el.dataset.x,f:!!el.dataset.f,k:-1}));
+const $w=id=>world.querySelector('#'+id);
+const pram=$w('pram'),farG=$w('far'),ship=$w('ship'),box=$w('box'),cab=$w('cab'),trol=$w('trol'),trac=$w('trac'),fk=$w('fk'),fork=$w('fork'),van=$w('van'),parcel=$w('parcel'),gr=$w('gr'),gh=$w('gh');
+const scrim=$('#scrim'),gdot=$('#gdot'),slogo=$('#slogo'),sx=$('#sx'),route=$('#route'),rfill=$('#rfill'),idot=$('#idot'),fdot=$('#fdot'),strd=slogo.querySelector('text'),wr=$('#wr');
+let SW=0,SH=0,vw=1000,vh=1000,y0=0;
+function layout(){
+ SW=stage.clientWidth;SH=stage.clientHeight;vw=Math.max(1000*SW/SH,720);vh=vw*SH/SW;y0=HZ-(SW<SH?.53:.58)*vh;
+ world.setAttribute('stroke-width',(1.6*vw/SW).toFixed(2));gr.style.strokeWidth=(2.4*vw/SW).toFixed(2);
+ const lw=Math.min(SW*.7,600),ls=lw/640;Object.assign(slogo.style,{left:(SW-lw)/2+'px',top:(SH/2-115*ls)+'px',width:lw+'px',height:210*ls+'px'});
+}
+// scroll progress -> camera; each stop eases in and out so the move breathes without stopping
+const camAt=q=>{if(q<=0)return CAM0;if(q<P_IN)return lerp(CAM0,X[0],ease(q/P_IN));const u=clamp((q-P_IN)/(P_CAM-P_IN))*7,k=Math.min(6,Math.floor(u)),f=u-k;return lerp(X[k],X[k+1],.45*f+.55*ease(f))};
+const prog=()=>{const r=story.getBoundingClientRect(),span=story.offsetHeight-SH;return span>0?clamp(-r.top/span):0};
+function draw(p){
+ const cam=camAt(Math.min(p,P_CAM)),vbx=cam-vw/2;
+ world.setAttribute('viewBox',vbx.toFixed(1)+' '+y0.toFixed(1)+' '+vw.toFixed(1)+' '+vh.toFixed(1));
+ if(!RM)farG.setAttribute('transform','translate('+(cam*.5).toFixed(1)+' 0)');
+ const edge=vbx+vw*.94,span=vw*.3;
+ for(const d of DR){const k=Math.round(clamp((edge-d.x)/span)*200)/200;if(k!==d.k){d.k=k;if(d.f)d.el.style.opacity=k;else d.el.style.strokeDashoffset=1-ease(k)}}
+ const c=(a,b)=>clamp((cam-a)/(b-a));
+ ship.setAttribute('transform','translate('+(150*c(900,2300)).toFixed(1)+' 0)');
+ const ly=ease(c(4100,4430)),lx=ease(c(4430,4760)),bx=4120+250*lx,by=573-190*ly;
+ box.setAttribute('x',bx-45);box.setAttribute('y',by-19);trol.setAttribute('x',bx-15);trol.setAttribute('y',296);
+ cab.setAttribute('d','M'+(bx-8)+' 306V'+(by-19)+'M'+(bx+8)+' 306V'+(by-19));const co=c(3980,4100);cab.style.opacity=co;trol.style.opacity=co;
+ trac.setAttribute('transform','translate('+(-320*(1-ease(c(5350,5980)))).toFixed(1)+' 0)');
+ pram.setAttribute('transform','translate('+(160*(1-ease(c(6950,7480)))).toFixed(1)+' 0)');
+ fk.setAttribute('transform','translate('+(130*(1-ease(c(8550,8980)))).toFixed(1)+' 0)');fork.setAttribute('transform','translate(0 '+(-58*ease(c(8980,9280))).toFixed(1)+')');
+ van.setAttribute('transform','translate('+(240*ease(c(10240,10560))).toFixed(1)+' 0)');
+ parcel.style.opacity=c(10540,10578);
+ const fr=clamp((cam-CAM0)/(X[7]-CAM0)),hx=-900+(10887+900)*fr;gr.style.strokeDashoffset=1-fr;gh.setAttribute('cx',hx.toFixed(1));gh.style.opacity=fr<.995?1:0;
+ rfill.style.width=(clamp(cam/X[7])*100)+'%';
+ route.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('done',cam>=X[j]-200));
+ setScene(Math.max(0,Math.min(7,Math.round(cam/1500))));
+ // closing: the parcel becomes the dot of the logo
+ const pe=clamp((p-P_LOGO0)/(P_LOGO1-P_LOGO0)),fade=1-clamp(pe/.3);
+ world.style.opacity=fade;sx.style.opacity=fade;scrim.style.opacity=fade;route.style.opacity=fade;route.style.visibility=fade>0?'visible':'hidden';
+ if(pe>0){
+  const a=parcel.getBoundingClientRect(),b=idot.getBoundingClientRect(),s=stage.getBoundingClientRect(),u=ease(clamp(pe/.45)),arrived=u>=1;
+  Object.assign(gdot.style,{display:arrived?'none':'block',left:(lerp(a.left,b.left,u)-s.left)+'px',top:(lerp(a.top,b.top,u)-s.top)+'px',width:lerp(a.width,b.width,u)+'px',height:lerp(a.height,b.height,u)+'px',borderRadius:lerp(2,b.width/2,u)+'px'});
+  idot.setAttribute('opacity',arrived?1:0);
+ }else{gdot.style.display='none';idot.setAttribute('opacity',0)}
+ wr.setAttribute('width',(680*ease(clamp((pe-.32)/.4))).toFixed(1));
+ const t2=clamp((pe-.78)/.2);fdot.setAttribute('opacity',t2);strd.style.opacity=t2;
+}
+layout();
+let pv=0,first=true,running=false;
+const tick=()=>{const target=prog();pv=RM||first?target:pv+(target-pv)*.14;first=false;if(Math.abs(target-pv)<.0002)pv=target;draw(pv);if(pv!==target)requestAnimationFrame(tick);else running=false};
+const kick=()=>{if(!running){running=true;requestAnimationFrame(tick)}};
+addEventListener('scroll',kick,{passive:true});
+addEventListener('resize',()=>{gsize();if(RM)globe(0);layout();first=true;kick()});
+route.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n,q=P_IN+(P_CAM-P_IN)*n/7;scrollTo({top:story.offsetTop+q*(story.offsetHeight-SH),behavior:RM?'auto':'smooth'})});
+kick();
+}
+</script>
+</body>
+</html>

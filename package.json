@@ -1,0 +1,13 @@
+{
+  "name": "unitco-trade-site",
+  "private": true,
+  "description": "Unitco Trade kurumsal web sitesi (tek dosya, kütüphanesiz)",
+  "scripts": {
+    "build": "python3 tools/build-netlify.py",
+    "shots": "node tools/screens.js",
+    "serve": "python3 -m http.server 8780 --bind 127.0.0.1 --directory unitco-web"
+  },
+  "devDependencies": {
+    "playwright": "^1"
+  }
+}
