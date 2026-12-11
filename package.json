@@ -1,13 +1,19 @@
 {
   "name": "unitco-trade-site",
   "private": true,
-  "description": "Unitco Trade kurumsal web sitesi (tek dosya, kütüphanesiz)",
+  "description": "Unitco Trade kurumsal web sitesi (tek dosya; GSAP repoya gömülü, CDN yok)",
   "scripts": {
-    "build": "python3 tools/build-netlify.py",
+    "check": "node tools/check-i18n.mjs",
+    "build": "node tools/check-i18n.mjs && python3 tools/build-netlify.py",
+    "og": "node tools/build-og.mjs",
+    "land": "node tools/build-land.mjs",
     "shots": "node tools/screens.js",
     "serve": "python3 -m http.server 8780 --bind 127.0.0.1 --directory unitco-web"
   },
   "devDependencies": {
-    "playwright": "^1"
+    "gsap": "^3.15.1",
+    "playwright": "^1",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   }
 }

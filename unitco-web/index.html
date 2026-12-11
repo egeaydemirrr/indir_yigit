@@ -3,173 +3,238 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unitco Trade</title>
+<title>Unitco Trade | Değer zincirinin her halkasında</title>
 <meta name="claude:search" content="Kurumsal ticaret grubu web sitesi taslağı: tarım, ticaret, sanayi, ithalat, otomotiv (traktör ve tarım ekipmanları), depo ve e-ticaret. Girişte dönen dünya üzerinde ticaret rotaları; aşağı kaydırınca beyaz zeminde ince çizgilerle çizilen kesintisiz bir panorama tarladan gemiye, fabrikaya, limana, traktöre, depoya ve kapıya teslimata akar, sonunda logo çizilir. Siyah #212322 ve altın #D6A461 marka renklerinde holding sitesi.">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("pre");setTimeout(function(){document.documentElement.classList.remove("pre")},2500)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: kurumsal, sakin, kendinden emin; holding dili, slogan yok.
    IDEA: değer zinciri tek bir ufuk çizgisi; altın rota tarladan kapıya yedi işi birbirine bağlar, logodaki altın nokta yükün kendisidir.
    PICTURE: girişte dönen dünya; altında kaydırmayla ilerleyen, marka kartı gibi beyaz gök + açık gri zemin üzerinde ince siyah çizim panorama.
    COLOUR and TYPE: Pantone 419 C #212322, 7509 C #D6A461, beyaz ve #F3F3F3. Outfit başlık, sistem fontu metin.
-   LAYOUT: giriş, kaydırmalı değer zinciri, sonra beyaz bantlar; her başlık logodaki altın noktayla biter. */
+   LAYOUT: giriş, kaydırmalı değer zinciri, sonra beyaz bantlar; her başlık logodaki altın noktayla biter.
+   MOTION: odak anı değer zinciri (çizgi kendini çizer, koli logonun noktasına döner). Başka hiçbir şey sırayla kayarak gelmez;
+   geri kalan hareket geri bildirimdir (100-200 ms) ya da tek seferlik bir çizimdir. */
 :root{color-scheme:light dark;
  --ink:#212322;--gold:#D6A461;
- --bg:light-dark(#FFFFFF,#18191A);--bg2:light-dark(#F3F3F3,#202224);
+ --bg:light-dark(#FFFFFF,#181A19);--bg2:light-dark(#F3F3F3,#212322);
  --tx:light-dark(#212322,#E8E8E8);--mut:light-dark(#5E6063,#A6A8AA);
- --gtx:light-dark(#7A5C2C,#D6A461);--line:light-dark(#E3E3E3,#303234);
+ --gtx:light-dark(#7A5C2C,#D6A461);--line:light-dark(#E3E3E3,#303231);
  --head:'Outfit',-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Helvetica,Arial,sans-serif;
- --body:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Helvetica,Arial,sans-serif}
+ --body:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Helvetica,Arial,sans-serif;
+ --ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);
+ --ic2:light-dark(#B1B1B1,#616362);
+ --pad:max(5vw,20px);--gut:max(var(--pad),calc(50% - 620px))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:68px;-webkit-text-size-adjust:100%;accent-color:var(--gold)}
+html.lock{overflow:hidden}
 body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 var(--body);overflow-x:clip}
+::selection{background:var(--gold);color:var(--ink)}
 a{color:inherit}
-h1,h2,h3{font-family:var(--head);font-weight:600;margin:0;text-wrap:balance;letter-spacing:-.015em}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+p{text-wrap:pretty}
+h1,h2,h3,h4{font-family:var(--head);font-weight:600;margin:0;text-wrap:balance;letter-spacing:-.015em}
 .dot::after{content:"";display:inline-block;width:.19em;height:.19em;border-radius:50%;background:var(--gold);margin-left:.07em;vertical-align:baseline}
 .wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(64px,9vw,128px) max(5vw,20px)}
+.band{padding:clamp(64px,9vw,128px) var(--pad)}
 .band.alt{background:var(--bg2)}
-.h2{font-size:clamp(32px,4.4vw,52px);line-height:1.05;margin-bottom:clamp(28px,4vw,56px)}
-.lead{font-size:clamp(19px,1.7vw,22px);line-height:1.5;max-width:34em;margin:0 0 1em}
+.h2{font-size:clamp(32px,4.4vw,52px);line-height:1.05;letter-spacing:-.025em;margin-bottom:clamp(28px,4vw,56px)}
+.lead{font-size:clamp(19px,1.7vw,22px);line-height:1.5;max-width:34em;margin:0}
 .mut{color:var(--mut)}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:2px solid var(--focus,var(--gtx));outline-offset:3px;border-radius:6px}
+.hero,.contact,footer,header:not(.solid),.skipto{--focus:var(--gold)}
+[tabindex="-1"]:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skipto{position:fixed;left:16px;top:12px;z-index:30;height:44px;padding:0 18px;display:inline-flex;align-items:center;border-radius:22px;background:var(--gold);color:var(--ink);font:600 15px/1 var(--body);text-decoration:none;transform:translateY(-200%)}
+.skipto:focus{transform:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.15s}
 
 /* header */
-header{position:fixed;inset:0 0 auto;z-index:20;height:68px;display:flex;align-items:center;gap:28px;padding:0 max(5vw,20px);color:#F3F3F3;transition:background .3s,color .3s,box-shadow .3s}
-header.solid{color:var(--tx);background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);box-shadow:0 1px 0 var(--line)}
-@media (prefers-reduced-transparency:reduce){header.solid{background:var(--bg)}}
+header{position:fixed;inset:0 0 auto;z-index:20;height:68px;display:flex;align-items:center;gap:28px;padding:0 var(--gut);color:#F3F3F3;transition:background-color .2s ease,color .2s ease,box-shadow .2s ease}
+header.solid{color:var(--tx);background:var(--bg);box-shadow:0 1px 0 var(--line)}
+header.mopen{color:var(--tx);background:var(--bg);box-shadow:0 1px 0 var(--line);transition:none}
+header.nt,html.cutting header{transition:none}
 .brand{display:flex;align-items:center;height:44px;margin-right:auto}
 .brand svg{height:25px;width:auto;display:block}
 nav.main{display:flex;gap:4px}
-nav.main a,.lang,.menu{font:500 15px/1 var(--body);text-decoration:none;padding:0 12px;height:44px;display:inline-flex;align-items:center;border-radius:22px;background:none;border:0;color:inherit;cursor:pointer}
-nav.main a:hover,.lang:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+nav.main a,.lang,.menu{font:500 15px/1 var(--body);text-decoration:none;padding:0 12px;height:44px;display:inline-flex;align-items:center;border-radius:22px;background:none;border:0;color:inherit;cursor:pointer;transition:background-color .15s ease,transform .16s var(--ease-out)}
+nav.main a:active,.lang:active,.menu:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){nav.main a:hover,.lang:hover,.menu:hover{background:color-mix(in srgb,currentColor 10%,transparent)}}
 .lang{border:1px solid color-mix(in srgb,currentColor 30%,transparent);min-width:52px;justify-content:center}
 .menu{display:none}
-@media(max-width:820px){nav.main{display:none}.menu{display:inline-flex}}
-.sheet{position:fixed;inset:68px 0 auto;z-index:19;background:var(--bg);color:var(--tx);padding:8px max(5vw,20px) 24px;box-shadow:0 20px 40px rgba(0,0,0,.15);display:none}
-.sheet.open{display:block}
-.sheet a{display:flex;align-items:center;height:56px;font:600 22px/1 var(--head);text-decoration:none;border-bottom:1px solid var(--line)}
+@media(max-width:860px){nav.main{display:none}.menu{display:inline-flex}}
+.sheet{position:fixed;inset:68px 0 auto;z-index:19;overscroll-behavior:contain;background:var(--bg);color:var(--tx);padding:8px var(--pad) 24px;box-shadow:0 20px 40px rgba(0,0,0,.15);visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .12s ease-out,visibility 0s .12s}
+.sheet.open{visibility:visible;clip-path:inset(0 0 -60px 0);transition:clip-path .26s var(--ease-out)}
+.sheet a{display:flex;align-items:center;height:56px;font:600 22px/1 var(--head);letter-spacing:-.015em;text-decoration:none;border-bottom:1px solid var(--line)}
+.veil{position:fixed;inset:0;z-index:18;touch-action:none;background:var(--ink);opacity:0;visibility:hidden;transition:opacity .18s ease,visibility 0s .18s}
+.veil.open{opacity:.5;visibility:visible;transition:opacity .24s ease}
+@media(min-width:861px){.sheet,.veil{display:none}}
+/* long jumps cut through a brief cover instead of whipping the whole value chain past */
+.cut{position:fixed;inset:0;z-index:25;background:var(--bg);opacity:0;pointer-events:none}
 
 /* hero */
 .hero{position:relative;height:100vh;height:100svh;min-height:620px;max-height:1000px;background:var(--ink);color:#F3F3F3;overflow:hidden}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%}
-.hero .in{position:absolute;left:max(5vw,20px);right:max(5vw,20px);bottom:clamp(48px,9vh,110px);max-width:1240px;margin:0 auto}
-.hero h1{font-size:clamp(42px,6.6vw,92px);line-height:1.02;max-width:9.5em}
-.hero p{font-size:clamp(17px,1.5vw,20px);color:#A6A8AA;max-width:31em;margin:22px 0 32px}
+.globe,.hscrim{position:absolute;inset:0;pointer-events:none}
+.hero canvas{position:absolute}
+.hscrim{background:linear-gradient(to right,rgba(33,35,34,.92),rgba(33,35,34,.9) 51%,rgba(33,35,34,0) 73%)}
+@media(max-width:759.98px){.hscrim{background:linear-gradient(to bottom,rgba(33,35,34,0) 42%,rgba(33,35,34,.88) 65.2%,rgba(33,35,34,.95))}}
+html.pre .hero .in,html.pre .hero .cue{visibility:hidden}
+.hero .in{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(48px,9vh,110px);max-width:1240px;margin:0 auto}
+.hero h1{font-size:clamp(42px,6.6vw,92px);line-height:1.02;letter-spacing:-.03em;max-width:9.5em}
+/* while the headline is split for its entrance, the dot rides on the last line */
+.hero h1.split::after{display:none}
+.hero h1 .hl-mask{padding-bottom:.16em;margin-bottom:-.16em}
+.hero h1 .hd{display:inline-block;width:.19em;height:.19em;border-radius:50%;background:var(--gold);margin-left:.07em}
+.hero p{font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:#A6A8AA;max-width:31em;margin:22px 0 32px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{font:600 16px/1 var(--body);height:50px;padding:0 24px;border-radius:25px;display:inline-flex;align-items:center;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn{font:600 16px/1 var(--body);height:50px;padding:0 24px;border-radius:25px;display:inline-flex;align-items:center;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,transform .16s var(--ease-out)}
+.btn:active{transform:scale(.97)}
 .btn.p{background:var(--gold);color:var(--ink)}
-.btn.p:hover{background:#E0B377}
 .btn.s{border-color:rgba(243,243,243,.4);color:#F3F3F3}
-.btn.s:hover{background:rgba(243,243,243,.1)}
-.rise{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-.ready .rise{opacity:1;transform:none}
-.ready .rise:nth-child(2){transition-delay:.12s}.ready .rise:nth-child(3){transition-delay:.24s}
-.cue{position:absolute;right:max(5vw,20px);bottom:clamp(48px,9vh,110px);font:500 14px/1 var(--body);color:#A6A8AA;text-decoration:none;display:flex;align-items:center;gap:10px;height:44px}
+@media (hover:hover) and (pointer:fine){.btn.p:hover{background:#E0B377}.btn.s:hover{background:rgba(243,243,243,.1);border-color:#F3F3F3}}
+.cue{position:absolute;right:var(--gut);bottom:clamp(48px,9vh,110px);font:500 14px/1 var(--body);color:#A6A8AA;text-decoration:none;display:flex;align-items:center;gap:10px;height:44px}
 .cue i{width:1px;height:28px;background:linear-gradient(#D6A461,transparent)}
 @media(max-width:760px){.hero{max-height:none}.hero .in{bottom:40px}.cue{display:none}}
+@media(max-width:480px){.btns .btn{flex:1 1 100%;justify-content:center}}
 
 /* value-chain story */
-.story{--sbg:light-dark(#FFFFFF,#18191A);--sgr:light-dark(#F3F3F3,#202224);--sln:light-dark(#212322,#E8E8E8);position:relative;height:900vh;background:var(--sbg)}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-#world{position:absolute;inset:0;width:100%;height:100%}
+/* height = 100 + the scroll segments in the script (SEG: 20+385+15+95+35 = 550) */
+.story{--sbg:light-dark(#FFFFFF,#181A19);--sgr:light-dark(#F3F3F3,#212322);--sln:light-dark(#212322,#E8E8E8);--sl2:light-dark(#CCCCCC,#454746);--sl3:light-dark(#DBDBDB,#393B3A);--sl4:light-dark(#BCBCBC,#565857);position:relative;height:650vh;height:650svh;background:var(--sbg);overflow:clip}
+html:not(.js) .story{display:none}
+.stage{position:sticky;top:0;height:100vh;height:100svh}
+#world{position:absolute;inset:0;width:100%;height:100%;transition:opacity .2s ease-out}
+.story.closing #world{opacity:0}
 .dw{fill:none;stroke:var(--sln);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1}
-.dw.k{fill:var(--sbg)}.dw.f{stroke-opacity:.2}
-.far{fill:none;stroke:var(--sln);stroke-opacity:.16;stroke-linecap:round;stroke-linejoin:round}
+.dw.k{fill:var(--sbg)}.dw.f{stroke:var(--sl2)}
+.far{fill:none;stroke:var(--sl3);stroke-linecap:round;stroke-linejoin:round}
 .gf{fill:#D6A461;opacity:0}
 .gr{fill:var(--sgr)}
-.scrim{position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(to top,var(--sgr) 62%,color-mix(in srgb,var(--sgr) 0%,transparent));pointer-events:none}
-.sx{position:absolute;left:max(5vw,20px);right:max(5vw,20px);bottom:clamp(100px,15vh,150px)}
-.sx .sk{margin:0 0 10px;font:600 15px/1.3 var(--body);color:var(--gtx)}
-.sx h2{font-size:clamp(34px,4.6vw,64px);line-height:1.02;color:var(--tx);max-width:11em}
-.sx .sd{margin:14px 0 0;font-size:clamp(17px,1.5vw,20px);color:var(--mut);max-width:28em}
-.sx.on h2,.sx.on .sd{animation:capin .7s cubic-bezier(.2,.7,.2,1) both}.sx.on .sd{animation-delay:.06s}
-@keyframes capin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.route{position:absolute;left:max(5vw,20px);right:max(5vw,20px);bottom:clamp(20px,4vh,40px);height:56px}
-.route .ln{position:absolute;left:0;right:0;top:21px;height:2px;background:color-mix(in srgb,var(--sln) 14%,transparent)}
-.route .fl{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--gold)}
-.route button{position:absolute;top:0;transform:translateX(-50%);height:56px;min-width:44px;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;font:500 13px/1 var(--body);color:var(--mut);white-space:nowrap}
-.route button::before{content:"";width:10px;height:10px;margin-top:17px;border-radius:50%;background:var(--sbg);border:2px solid color-mix(in srgb,var(--sln) 30%,transparent);transition:background .3s,border-color .3s}
+/* everything that sits over the drawing; .under continues the ground where a phone's toolbar hides */
+.hud{position:absolute;inset:0;pointer-events:none;transition:opacity .2s ease-out}
+.story.closing .hud{opacity:0;visibility:hidden;transition:opacity .2s ease-out,visibility 0s .2s}
+.under{position:absolute;left:0;right:0;top:100%;height:25vh;background:var(--sgr)}
+.scrim{position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(to top,var(--sgr) 78%,color-mix(in srgb,var(--sgr) 0%,transparent));pointer-events:none}
+.stag{position:absolute;left:var(--gut);top:80px;height:44px;font:600 clamp(17px,1.5vw,20px)/44px var(--head);letter-spacing:-.01em;color:var(--tx)}
+.skip{pointer-events:auto;position:absolute;right:calc(var(--gut) - 12px);top:80px;height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 12px 0 16px;border-radius:22px;font:500 14px/1 var(--body);color:var(--mut);text-decoration:none;transition:color .15s ease,background-color .15s ease,transform .16s var(--ease-out)}
+.skip svg{transition:transform .2s var(--ease-out)}
+.skip:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.skip:hover{color:var(--tx);background:var(--sgr)}.skip:hover svg{transform:translateY(2px)}}
+.sx{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(100px,15vh,150px);pointer-events:none}
+.cap{position:absolute;left:0;bottom:0;max-width:100%;opacity:0;transform:translateY(10px);user-select:none;transition:opacity .16s ease,transform 0s .16s}
+.cap.on{opacity:1;transform:none;user-select:auto;transition:opacity .34s var(--ease-out) .1s,transform .34s var(--ease-out) .1s}
+.cap h3{font-size:clamp(34px,4.6vw,64px);line-height:1.02;letter-spacing:-.025em;color:var(--tx);max-width:11em}
+.cap.two h3{font-size:clamp(30px,3.6vw,50px)}
+.cap .sd{margin:14px 0 0;font-size:clamp(17px,1.5vw,20px);color:var(--mut);max-width:28em}
+.route{pointer-events:auto;position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(20px,4vh,40px);height:56px}
+.route .ln{position:absolute;left:0;right:0;top:21px;height:2px;background:var(--sl3)}
+.route .fl{position:absolute;inset:0;background:var(--gold);transform-origin:0 50%;transform:scaleX(0)}
+.route button{position:absolute;top:0;transform:translateX(-50%);height:56px;min-width:44px;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;font:500 13px/1 var(--body);color:var(--mut);white-space:nowrap;transition:color .2s ease}
+.route button::before{content:"";width:10px;height:10px;margin-top:17px;border-radius:50%;background:var(--sbg);border:2px solid var(--sl4);transition:background-color .3s ease,border-color .3s ease,transform .3s var(--ease-out)}
 .route button.done::before{background:var(--gold);border-color:var(--gold)}
 .route button.on{color:var(--tx)}
-.route button:first-child{transform:none;align-items:flex-start}.route button:last-child{transform:translateX(-100%);align-items:flex-end}
+.route button.on::before{transform:scale(1.3)}
+.route button:first-of-type{transform:none;align-items:flex-start}.route button:last-of-type{transform:translateX(-100%);align-items:flex-end}
 @media(max-width:760px){.route button{font-size:0}.route button.on{font-size:13px}}
-#gdot{position:absolute;background:#D6A461;display:none;pointer-events:none}
+#gdot{position:absolute;left:0;top:0;background:#D6A461;display:none;pointer-events:none;transform-origin:0 0;will-change:transform}
 #slogo{position:absolute;overflow:visible;color:var(--sln);pointer-events:none}
-#slogo text{opacity:0}
+#slogo text,#fdot{opacity:0;transition:opacity .2s ease-out}
+#slogo.fin text,#slogo.fin #fdot{opacity:1}
 
 /* about */
-.about{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin:0}
-.facts div{padding:22px 0 0}
-.facts dt{font:600 clamp(38px,4.2vw,56px)/1 var(--head)}
-.facts dd{margin:8px 0 0;color:var(--mut);font-size:15px;line-height:1.35}
-@media(max-width:820px){.about{grid-template-columns:1fr}}
-.tlh{font-size:22px;margin:clamp(56px,7vw,96px) 0 28px}
-.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(20px,3vw,40px);position:relative}
-.tl::before{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:var(--line)}
-.tl li{position:relative;padding-top:34px}
-.tl li::before{content:"";position:absolute;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--gold)}
-.tl b{display:block;font:600 clamp(28px,3vw,38px)/1 var(--head);margin-bottom:10px}
-.tl h4{margin:0 0 8px;font:600 18px/1.3 var(--head)}
-.tl p{margin:0;color:var(--mut);font-size:16px}
-.why{margin-top:clamp(56px,7vw,96px);padding-top:clamp(28px,4vw,48px);border-top:2px solid var(--tx);display:grid;gap:8px}
-.why .wk{grid-column:1/-1;margin:0;font-weight:600;font-size:15px;color:var(--gtx)}
-.why .wt{margin:0;font:600 clamp(28px,3.4vw,44px)/1.1 var(--head);letter-spacing:-.015em;text-wrap:balance}
-.why .wb{margin:0;color:var(--mut);font-size:clamp(17px,1.5vw,19px);align-self:end}
-@media(max-width:1100px) and (min-width:821px){.tl{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:40px}.tl::before{display:none}}
-@media(max-width:820px){.tl{grid-template-columns:1fr;gap:28px}.tl::before{left:5px;right:auto;top:0;bottom:0;width:2px;height:auto}.tl li{padding:0 0 0 34px}.why{grid-template-columns:1fr}}
+.about{display:grid;grid-template-columns:2fr 4fr 6fr;column-gap:clamp(20px,3vw,40px);align-items:start}
+.about .lead{grid-column:1/3}
+.about .mut{margin:.3em 0 0;max-width:30em}
+.facts{display:grid;grid-template-columns:2fr 4fr 6fr;column-gap:clamp(20px,3vw,40px);margin:clamp(40px,5vw,72px) 0 0;border-top:1px solid var(--line)}
+.facts div{display:flex;flex-direction:column;gap:8px;padding-top:20px}
+.facts dt{font:600 clamp(34px,3.4vw,44px)/1 var(--head);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.facts dd{margin:0;color:var(--mut);font-size:16px;line-height:1.35}
+.tlh{font-size:22px;letter-spacing:-.01em;margin:clamp(56px,7vw,96px) 0 24px}
+.tl{list-style:none;margin:0;padding:0;position:relative;--fill:1;border-bottom:1px solid var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:2fr 4fr 6fr;column-gap:clamp(20px,3vw,40px);align-items:baseline;padding:24px 0;border-top:1px solid var(--line)}
+.tl b{font:600 clamp(26px,2.6vw,34px)/1 var(--head);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tl h4{font-size:20px;line-height:1.3;letter-spacing:-.01em}
+.tl p{margin:0;color:var(--mut);font-size:17px;max-width:36em}
+.tl::before,.tl::after{content:"";position:absolute;left:-29px;top:0;bottom:0;width:2px;background:var(--line)}
+.tl::after{background:var(--gold);transform-origin:50% 0;transform:scaleY(var(--fill))}
+.tl li::before{content:"";position:absolute;left:-34px;top:34px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid var(--gold);z-index:1;transition:background-color .3s ease,border-color .3s ease}
+.tl.live li:not(.hit)::before{background:var(--bg);border-color:var(--line)}
+.why{margin-top:clamp(56px,7vw,96px)}
+.why .tlh{margin-top:0}
+.why .wt{margin:0;font:600 clamp(24px,3vw,40px)/1.1 var(--head);letter-spacing:-.025em;text-wrap:balance;max-width:22em}
+@media(max-width:1100px){.tl li{grid-template-columns:minmax(118px,2fr) 10fr}.tl h4,.tl p{grid-column:2}.tl h4{margin-bottom:6px}}
+@media(max-width:820px){.about{grid-template-columns:1fr;row-gap:20px}.about .lead{grid-column:auto}.about .mut{margin:0}
+ .facts{grid-template-columns:1fr}.facts div{flex-direction:row;align-items:baseline;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}.facts dt{min-width:2.3em}
+ .tl{border-bottom:0}.tl li{display:block;padding:20px 0 20px 34px;border-top:0}.tl li::after{content:"";position:absolute;left:34px;right:0;top:0;height:1px;background:var(--line)}
+ .tl li:last-child{background:linear-gradient(var(--line),var(--line)) 34px 100%/calc(100% - 34px) 1px no-repeat}.tl b{display:block;margin-bottom:10px}.tl::before,.tl::after{left:5px}.tl li::before{left:0;top:28px}}
 
 /* areas */
-.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
-.area{background:var(--bg);border-radius:24px;padding:clamp(24px,3vw,44px);display:flex;flex-direction:column}
-.area>svg{width:100%;height:170px;margin-bottom:28px;color:var(--tx)}
-.area h3{font-size:clamp(26px,2.6vw,32px);line-height:1.15;margin-bottom:12px}
-.area .sub{margin:-4px 0 10px;font-size:15px;font-weight:600;color:var(--gtx)}
-.area p{margin:0 0 24px;color:var(--mut);font-size:16px;max-width:34em}
-.area:first-child,.area:last-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);column-gap:clamp(24px,4vw,64px);align-items:center}
-.area:first-child>svg,.area:last-child>svg{grid-row:1/span 4;grid-column:1;margin:0}
-.area:first-child>:not(svg),.area:last-child>:not(svg){grid-column:2}
-.area:first-child .links,.area:last-child .links{margin-top:0}
-.links{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
-.links a{font-size:15px;font-weight:600;text-decoration:none;padding:0 8px 0 18px;height:44px;display:inline-flex;align-items:center;gap:10px;border-radius:22px;border:1px solid var(--line);transition:border-color .2s}
-.links a span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);transition:background .2s,color .2s}
-.links a:hover{border-color:var(--gold)}
-.links a:hover span{background:var(--gold);color:var(--ink)}
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,24px)}
+.area{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column}
+.area .ic{margin-bottom:24px;color:var(--tx)}
+.area .ic svg{display:block;width:100%;height:150px}
+.area .ic .f2{stroke:var(--ic2)}
+.area .tx{flex:1;display:flex;flex-direction:column}
+.area h3{font-size:clamp(24px,2.2vw,28px);line-height:1.15;letter-spacing:-.02em;margin-bottom:10px}
+.area .sub{margin:-2px 0 10px;font-size:15px;font-weight:600;color:var(--gtx)}
+.area .desc{margin:0;color:var(--mut);font-size:16px;max-width:34em}
+.links{margin-top:auto;padding-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.links a{font-size:15px;font-weight:600;text-decoration:none;padding:0 8px 0 18px;height:44px;display:inline-flex;align-items:center;gap:10px;border-radius:22px;border:1px solid var(--line);transition:border-color .15s ease,transform .16s var(--ease-out)}
+.links a span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);transition:background-color .15s ease,color .15s ease}
+.links a span svg{transition:transform .2s var(--ease-out)}
+.links a:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.links a:hover{border-color:var(--gold)}.links a:hover span{background:var(--gold);color:var(--ink)}.links a:hover span svg{transform:translate(1.5px,-1.5px)}}
 .links em{font-style:normal;font-size:14px;color:var(--mut);display:inline-flex;align-items:center;height:44px}
-@media(max-width:1100px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.areas{grid-template-columns:1fr}.area>svg{height:130px;margin-bottom:20px}.area:first-child,.area:last-child{display:flex}.area:first-child>svg,.area:last-child>svg{margin-bottom:20px}}
+.area:first-child{grid-column:span 2;flex-direction:row;align-items:center;gap:clamp(24px,4vw,56px)}
+.area:first-child .ic{flex:0 0 44%;margin:0}
+.area:first-child .ic svg{height:210px}
+.area:first-child .tx{justify-content:center}
+.area:first-child h3{font-size:clamp(26px,2.6vw,34px)}
+.area:first-child .links{margin-top:0}
+@media(max-width:1100px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .area:first-child{grid-column:auto;flex-direction:column;align-items:stretch;gap:0}.area:first-child .ic{flex:none;margin-bottom:24px}.area:first-child .ic svg{height:150px}
+ .area:first-child .tx{justify-content:flex-start}.area:first-child h3{font-size:clamp(24px,2.2vw,28px)}.area:first-child .links{margin-top:auto}}
+@media(max-width:760px){.areas{grid-template-columns:1fr}.area .ic svg,.area:first-child .ic svg{height:130px}.area .ic{margin-bottom:20px}}
 
 /* approach */
-.ap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
-.ap h3{font-size:24px;line-height:1.2;margin-bottom:12px;padding-top:24px;border-top:2px solid var(--tx)}
-.ap p{margin:0;color:var(--mut);font-size:16px}
-@media(max-width:820px){.ap{grid-template-columns:1fr}}
+.ap{border-bottom:1px solid var(--line)}
+.ap>div{display:grid;grid-template-columns:2fr 4fr 6fr;column-gap:clamp(20px,3vw,40px);align-items:baseline;padding:24px 0;border-top:1px solid var(--line)}
+.ap h3{grid-column:1/3;font-size:clamp(20px,1.7vw,22px);line-height:1.25;letter-spacing:-.01em}
+.ap p{margin:0;color:var(--mut);font-size:17px;max-width:36em}
+@media(max-width:820px){.ap>div{display:block;padding:22px 0}.ap h3{margin-bottom:8px}}
 
 /* contact */
 .contact{background:var(--ink);color:#F3F3F3}
-.contact .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
+.contact .grid{display:grid;grid-template-columns:2fr 4fr 6fr;column-gap:clamp(20px,3vw,40px);align-items:baseline}
+.contact .grid>:first-child{grid-column:1/3}
 .contact .h2{margin-bottom:20px}
-.contact p{color:#A6A8AA}
-.mail{font:600 clamp(24px,3vw,36px)/1.2 var(--head);word-break:break-word;margin:0 0 18px}
+.contact .lead{color:#A6A8AA}
+.mail{font:600 clamp(24px,2.8vw,34px)/1.2 var(--head);letter-spacing:-.02em;word-break:break-word;margin:0 0 20px;color:#F3F3F3}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.ok{font-size:15px;color:var(--gold);min-height:1.5em}
-.addr{border-top:1px solid #3A3C3E;padding-top:22px;color:#A6A8AA;font-size:16px}
+#copy{display:inline-grid;justify-items:center}
+#copy span{grid-area:1/1;transition:opacity .2s ease,filter .2s ease}
+#copy span+span,#copy.done span{opacity:0;filter:blur(2px)}
+#copy.done span+span{opacity:1;filter:none}
+.addr{border-top:1px solid #3A3C3E;margin-top:32px;padding-top:22px;color:#A6A8AA;font-size:16px}
 .addr b{display:block;color:#F3F3F3;font-weight:600;margin-bottom:4px}
-.note{font-size:13px;color:#8E9093;margin-top:28px}
-@media(max-width:820px){.contact .grid{grid-template-columns:1fr}}
-footer{background:var(--ink);color:#A6A8AA;padding:28px max(5vw,20px) 40px;font-size:14px}
+@media(max-width:820px){.contact .grid{grid-template-columns:1fr;row-gap:32px}.contact .grid>:first-child{grid-column:auto}}
+footer{background:var(--ink);color:#A6A8AA;padding:28px var(--pad) 40px;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;border-top:1px solid #3A3C3E;padding-top:28px}
 footer svg{height:20px;width:auto;color:#F3F3F3;margin-right:auto}
-footer a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
-footer a:hover{color:#F3F3F3}
-@media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}.sx.on h2,.sx.on .sd{animation:none}}
+footer .fl{display:flex;flex-wrap:wrap;gap:0 28px}
+footer .cp{color:#8E9092;padding-left:28px;border-left:1px solid #3A3C3E;line-height:20px}
+@media(max-width:760px){footer .fl{order:3;flex:1 1 100%}footer .cp{padding-left:0;border-left:0}}
+footer a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;transition:color .15s ease}
+@media (hover:hover) and (pointer:fine){footer a:hover{color:#F3F3F3}}
+@media (prefers-reduced-motion:reduce){.cap,.cap.on{transform:none;transition:none}#world,.hud,.story.closing .hud,#slogo text,#fdot{transition:none}.sheet,.sheet.open,.veil,.veil.open{transition:none}}
 </style>
 </head>
 <body>
+<a class="skipto" href="#top" data-i="skip">İçeriğe geç</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="kj" viewBox="0 437 1500 626"><rect x="10" y="447" width="1480" height="606" rx="303" style="fill:var(--sbg,var(--bg))"/><path fill="#ED9ADC" d="M1295.5 456.7L1295.5 487.4C1296.1 487.6 1296.7 487.8 1297.3 488.1C1331.2 502.4 1361.6 522.9 1387.7 549C1413.8 575.1 1434.3 605.5 1448.6 639.4C1463.4 674.4 1470.9 711.6 1470.9 750C1470.9 788.4 1463.4 825.6 1448.6 860.6C1440.1 880.7 1429.4 899.6 1416.7 917.1L1451.1 917.1C1481.8 868.8 1499.5 811.5 1499.5 750L1499.5 750C1499.5 615.5 1414.6 500.9 1295.5 456.7ZM112.6 843.7C108.4 843.7 104.3 841.3 102.3 837.3C99.4 831.5 101.8 824.6 107.5 821.8L182.8 784.7C188.6 781.9 195.5 784.2 198.3 789.9C201.1 795.7 198.8 802.6 193.1 805.4L117.7 842.5C116.1 843.3 114.4 843.7 112.6 843.7Z"/><path fill="#FF8DA1" d="M1416.7 917.1C1407.9 929.1 1398.3 940.4 1387.7 951C1361.6 977.1 1331.2 997.6 1297.3 1011.9C1262.3 1026.7 1225.1 1034.2 1186.7 1034.2L949.1 1034.2L949.1 1062.8L1186.7 1062.8C1298 1062.8 1395.7 1004.7 1451.1 917.1L1416.7 917.1ZM174.1 729.3C173.2 729.3 172.3 729.2 171.4 729L89.8 709.1C83.6 707.5 79.8 701.3 81.4 695.1C82.9 688.9 89.1 685.1 95.3 686.6L176.9 706.5C183.1 708 186.9 714.3 185.4 720.5C184.1 725.8 179.4 729.3 174.1 729.3Z"/><path fill="#009A44" d="M431.2 1034.2H949.1V1062.8H431.2ZM1408.8 803.7C1407.9 803.7 1407 803.6 1406 803.4L1324.5 783.4C1318.3 781.9 1314.5 775.6 1316 769.4C1317.5 763.2 1323.8 759.4 1330 760.9L1411.5 780.9C1417.7 782.4 1421.5 788.7 1420 794.9C1418.7 800.1 1414 803.7 1408.8 803.7Z"/><path fill="#FFC72C" d="M431.2 1034.2L313.3 1034.2C274.9 1034.2 237.7 1026.7 202.7 1011.9C168.8 997.6 138.4 977.1 112.3 951C86.2 924.9 65.7 894.5 51.4 860.6C48.6 854.1 46.2 847.6 43.9 841L14 841C52.9 969.3 172.2 1062.8 313.3 1062.8L431.2 1062.8L431.2 1034.2ZM1328 709.8C1323.8 709.8 1319.7 707.4 1317.7 703.4C1314.8 697.7 1317.1 690.7 1322.8 687.9L1397.8 650.1C1403.5 647.2 1410.4 649.5 1413.3 655.2C1416.2 660.9 1413.9 667.8 1408.2 670.7L1333.2 708.5C1331.6 709.4 1329.8 709.8 1328 709.8Z"/><path fill="#FF7F41" d="M800 437.2L800 465.8L1186.7 465.8C1224.4 465.8 1261 473 1295.5 487.4L1295.5 456.7C1261.6 444.1 1225 437.2 1186.7 437.2L800 437.2Z"/><path fill="#FA4616" d="M284 438.6L284 467.2C293.7 466.3 303.4 465.8 313.3 465.8L800 465.8L800 437.2L313.3 437.2C303.4 437.2 293.6 437.7 284 438.6ZM182.6 947.6C180.3 947.6 178 946.9 175.9 945.4C170.7 941.7 169.5 934.5 173.3 929.3L222.1 861C225.8 855.8 233 854.6 238.2 858.4C243.4 862.1 244.6 869.3 240.9 874.5L192.1 942.8C189.8 945.9 186.3 947.6 182.6 947.6Z"/><path fill="#00AEC7" d="M29.1 750C29.1 711.6 36.6 674.4 51.4 639.4C65.7 605.5 86.2 575.1 112.3 549C138.4 522.9 168.8 502.4 202.7 488.1C228.7 477.1 256 470.1 284 467.2L284 438.6C125 453.4 0.5 587.1 0.5 750C0.5 781.6 5.2 812.2 14 841L43.9 841C34 811.8 29.1 781.3 29.1 750ZM1269.2 633C1267 633 1264.6 632.3 1262.6 630.9C1257.4 627.2 1256.1 620 1259.8 614.8L1308 546C1311.7 540.8 1318.9 539.5 1324.1 543.2C1329.3 546.9 1330.6 554.1 1326.9 559.3L1278.7 628C1276.5 631.3 1272.9 633 1269.2 633Z"/><path fill="#768692" d="M641.6 820.6C625.5 820.6 611.2 814 598.6 800.9L598.6 778.8C610.1 785.7 624 789.2 640.4 789.2C647.3 789.2 652.5 788.1 655.9 785.9C659.4 783.7 661.1 781.3 661.1 778.8C661.1 776.2 659.4 773.7 655.9 771.6C652.5 769.4 647.3 768 640.4 767.5C630.6 766.1 622.5 763.1 616.1 758.5C609.7 754 605.1 748.6 602.2 742.4C599.8 737.2 598.6 731.9 598.6 726.4C598.6 718.4 601 711 605.8 704.2C609.9 698.4 615.7 693.7 623.3 690C630.9 686.4 640.2 684.5 651.4 684.5C663.2 684.5 673.5 687.3 682.4 692.8L682.4 724.1C673.3 718.6 662.9 715.9 651.4 715.9C644.5 715.9 639.3 717 635.9 719.1C632.4 721.3 630.7 723.7 630.7 726.4C630.7 729 632.4 731.4 635.9 733.6C639.3 735.8 644.5 737.1 651.4 737.6C661.2 739.1 669.3 742.1 675.7 746.6C682.1 751.1 686.8 756.5 689.7 762.8C692.1 768 693.3 773.3 693.3 778.7C693.3 789 689 798.5 680.3 807.4C671.6 816.2 658.7 820.6 641.6 820.6ZM413.4 820.6L379.4 820.6L379.4 687L387.8 685.8C393.5 685 402.1 684.5 413.4 684.5L413.4 820.6ZM396.4 661.9C390.4 661.9 385.3 659.8 381.1 655.5C376.9 651.3 374.7 646.2 374.7 640.2C374.7 634.3 376.9 629.2 381.1 625C385.3 620.7 390.4 618.6 396.4 618.6C402.3 618.6 407.4 620.7 411.7 625C415.9 629.2 418 634.3 418 640.2C418 646.2 415.9 651.3 411.7 655.5C407.4 659.8 402.3 661.9 396.4 661.9ZM720.8 856.9C717.4 856.9 713.5 856.5 709.1 855.6L709.1 832.9C716.6 832.2 720.3 828.4 720.3 821.6L720.3 778.8C720.3 767.5 722.3 757.9 726.3 749.9C733.1 737.8 742.9 729.2 755.6 724.1C764.3 720.7 773.4 719.1 783 719.1C789.5 719.1 796 719.9 802.3 721.5C810.2 723.7 817.4 727.2 823.8 731.9C830.3 736.6 835.4 742.7 839.3 750.1C843.2 757.5 845.1 766.2 845.1 776.2L845.1 889.6L811.1 889.6L811.1 776.2C811.1 771.2 809.7 767.1 807 763.8C804.2 760.5 800.7 758 796.3 756.4C792 754.7 787.4 753.9 782.8 753.9C778.1 753.9 773.5 754.7 769.1 756.4C764.8 758 761.2 760.5 758.5 763.8C755.7 767.1 754.4 771.2 754.4 776.2L754.4 821.6C754.4 835.2 750.5 844.9 742.7 850.6C736.8 854.8 729.5 856.9 720.8 856.9ZM930.9 661.9C924.9 661.9 919.7 659.8 915.5 655.5C911.3 651.3 909.2 646.2 909.2 640.2C909.2 634.3 911.3 629.2 915.5 625C919.7 620.7 924.9 618.6 930.9 618.6C936.8 618.6 941.9 620.7 946.1 625C950.3 629.2 952.4 634.3 952.4 640.2C952.4 646.2 950.3 651.3 946.1 655.5C941.9 659.8 936.8 661.9 930.9 661.9ZM903.5 862L899.6 861.9C894 861.5 888.8 860.7 884.1 859.6C879.4 858.5 874.2 856.8 868.4 854.6L868.4 820.7L871.8 822.2C880.7 826.1 888.7 828 895.9 828C907.9 828 913.8 821.8 913.8 809.3L913.8 687.1L922.4 685.8C928 685 936.5 684.5 947.8 684.5L947.8 809.3C947.8 830.1 942.5 844.7 932.1 853C924.5 859 915 862 903.5 862ZM1046.3 786.7C1053.5 786.7 1059.5 785 1064.3 781.7C1069.1 778.4 1072.7 774.1 1075.2 768.9C1077.6 763.7 1078.8 758.3 1078.8 752.6C1078.8 746.9 1077.6 741.5 1075.2 736.3C1072.7 731.1 1069.1 726.9 1064.3 723.5C1059.5 720.2 1053.5 718.6 1046.3 718.6C1039.4 718.6 1033.6 720.2 1029 723.5C1024.4 726.9 1020.9 731.1 1018.6 736.3C1016.2 741.5 1015.1 746.9 1015.1 752.6C1015.1 758.3 1016.2 763.7 1018.6 768.9C1020.9 774.1 1024.4 778.4 1029 781.7C1033.6 785 1039.4 786.7 1046.3 786.7ZM1046.3 820.6C1033.7 820.6 1022.9 818.1 1013.9 813.2C1004.9 808.2 997.7 801.7 992.3 793.7C984.2 781.6 980.1 768 980.1 752.6C980.1 737.4 984.2 723.7 992.3 711.6C997.7 703.5 1004.9 696.9 1013.9 692C1022.9 687 1033.7 684.5 1046.3 684.5C1058.8 684.5 1069.6 687 1078.6 692C1087.7 696.9 1094.9 703.5 1100.3 711.6C1108.3 723.5 1112.4 737.2 1112.4 752.6C1112.4 768 1108.3 781.7 1100.3 793.7C1094.9 801.7 1087.7 808.2 1078.6 813.2C1069.6 818.1 1058.8 820.6 1046.3 820.6ZM1269.2 817C1269.2 839.3 1263.5 856.7 1252.2 869.3C1240.9 881.8 1223.2 888.1 1199.3 888.1C1178.1 888.1 1159.9 880.4 1144.5 864.9L1144.5 842.8C1163.4 852.6 1181.7 857.5 1199.3 857.5C1214.3 857.5 1224 854 1228.5 847.1C1233 840.2 1235.2 830.1 1235.2 817L1235.2 815.1C1226.1 818.8 1216.6 820.6 1206.6 820.6C1200.1 820.6 1193.6 819.8 1187.3 818.1C1170.1 813.4 1157.7 803.9 1150.2 789.6C1146.4 782.2 1144.5 773.4 1144.5 763.5L1144.5 718.1C1144.5 715.8 1144.1 713.9 1143.2 712.5C1141.4 709.1 1138.1 707.2 1133.1 706.8L1133.1 684.1C1137.6 683.3 1141.5 682.9 1144.9 682.9C1153.6 682.9 1160.9 685 1166.7 689.2C1174.6 694.7 1178.5 704.4 1178.5 718.1L1178.5 763.5C1178.5 768.5 1179.9 772.7 1182.6 776C1185.4 779.4 1188.9 781.9 1193.2 783.6C1197.6 785.3 1202.1 786.1 1206.8 786.1C1211.5 786.1 1216.1 785.3 1220.4 783.6C1224.7 781.9 1228.3 779.4 1231.1 776C1233.8 772.7 1235.2 768.5 1235.2 763.5L1235.2 684.1L1269.2 684.1L1269.2 817ZM231.1 630.6L268 630.6L268 738.1L281.2 738.1L311.7 690.3L354.1 690.3L309.1 754.4L357.7 820.6L313.5 820.6L278.6 770.5L268 770.5L268 820.6L231.1 820.6L231.1 630.6ZM504.3 722.2C495.3 722.2 487.7 725.4 481.4 731.7C475.1 738.1 471.9 745.7 471.9 754.6C471.9 763.6 475.1 771.2 481.4 777.5C487.7 783.9 495.3 787 504.3 787C513.2 787 520.8 783.9 527.1 777.5C533.4 771.2 536.6 763.6 536.6 754.6C536.6 745.7 533.4 738.1 527.1 731.7C520.8 725.4 513.2 722.2 504.3 722.2ZM536.6 636L569 636L569 787C569 789.2 569.3 790.9 570 792.3C571.5 794.8 573.4 796.4 575.9 797.1C577 797.5 578.3 797.7 579.8 797.9L579.8 819.4C574.6 820.2 570.8 820.6 568.4 820.6C556.1 820.6 547.2 816.3 541.5 807.6C530.3 815.5 517.9 819.4 504.3 819.4C492.3 819.4 481.5 816.5 471.7 810.7C461.9 804.9 454.1 797 448.2 787.2C442.4 777.4 439.5 766.6 439.5 754.6C439.5 742.8 442.4 731.9 448.2 722.1C454.1 712.3 461.9 704.5 471.7 698.7C481.5 692.9 492.3 690 504.3 690C516.1 690 526.8 692.8 536.6 698.6L536.6 636Z"/></symbol>
  <symbol id="mk" viewBox="0 -46 640 150">
   <g fill="none" stroke="currentColor" stroke-width="26">
    <path d="M13 0V50a37 37 0 0 0 74 0M87 0V100"/>
@@ -187,45 +252,71 @@ footer a:hover{color:#F3F3F3}
 <header id="hd">
  <a class="brand" href="#top" aria-label="Unitco Trade"><svg viewBox="0 -46 640 150" aria-hidden="true"><use href="#mk" x="0" y="-46" width="640" height="150"/></svg></a>
  <nav class="main" aria-label="Ana menü">
-  <a href="#chain" data-i="nav.chain"></a><a href="#about" data-i="nav.about"></a><a href="#areas" data-i="nav.areas"></a><a href="#contact" data-i="nav.contact"></a>
+  <a href="#chain" data-i="nav.chain">Değer zinciri</a><a href="#about" data-i="nav.about">Hakkımızda</a><a href="#areas" data-i="nav.areas">Faaliyet alanları</a><a href="#approach" data-i="nav.approach">Yaklaşımımız</a><a href="#contact" data-i="nav.contact">İletişim</a>
  </nav>
- <button class="lang" id="lang" aria-label="Language">EN</button>
- <button class="menu" id="menu" aria-expanded="false" aria-controls="sheet" data-i="nav.menu"></button>
+ <button class="lang" id="lang" aria-label="Switch to English">EN</button>
+ <button class="menu" id="menu" aria-expanded="false" aria-controls="sheet" data-i="nav.menu">Menü</button>
 </header>
 <div class="sheet" id="sheet">
- <a href="#chain" data-i="nav.chain"></a><a href="#about" data-i="nav.about"></a><a href="#areas" data-i="nav.areas"></a><a href="#approach" data-i="nav.approach"></a><a href="#contact" data-i="nav.contact"></a>
+ <a href="#chain" data-i="nav.chain">Değer zinciri</a><a href="#about" data-i="nav.about">Hakkımızda</a><a href="#areas" data-i="nav.areas">Faaliyet alanları</a><a href="#approach" data-i="nav.approach">Yaklaşımımız</a><a href="#contact" data-i="nav.contact">İletişim</a>
 </div>
+<div class="veil" id="veil"></div>
+<div class="cut" id="cut"></div>
 
 <main id="top">
  <section class="hero" id="hero">
-  <canvas id="gc" aria-hidden="true"></canvas>
+  <div class="globe" id="globe" aria-hidden="true"><canvas id="gb"></canvas><canvas id="gc"></canvas></div>
+  <div class="hscrim"></div>
   <div class="in">
-   <h1 class="rise dot" data-i="hero.h"></h1>
-   <p class="rise" data-i="hero.p"></p>
-   <div class="btns rise"><a class="btn p" href="#chain" data-i="hero.b1"></a><a class="btn s" href="#contact" data-i="hero.b2"></a></div>
+   <h1 class="dot" data-i="hero.h">Değer zincirinin her halkasında</h1>
+   <p data-i="hero.p">Unitco Trade; anne, bebek ve çocuk ürünlerinden tarıma sekiz alanda faaliyet gösteren bir ticaret grubudur.</p>
+   <div class="btns"><a class="btn p" href="#chain" data-i="hero.b1">Değer zincirimizi görün</a><a class="btn s" href="#contact" data-i="hero.b2">İletişime geçin</a></div>
   </div>
-  <a class="cue" href="#chain"><i></i><span data-i="hero.cue"></span></a>
+  <a class="cue" href="#chain"><i></i><span data-i="hero.cue">Aşağı kaydırın</span></a>
  </section>
 
  <section class="story" id="chain" aria-labelledby="st">
   <div class="stage" id="stage">
    <svg id="world" preserveAspectRatio="none" aria-hidden="true"></svg>
-   <div class="scrim" id="scrim"></div>
-   <div class="sx" id="sx"><p class="sk" data-i="chain.k"></p><h2 class="dot" id="st"></h2><p class="sd" id="sd"></p></div>
-   <div class="route" id="route"><div class="ln"><div class="fl" id="rfill"></div></div></div>
+   <div class="hud" id="hud">
+    <div class="under"></div>
+    <div class="scrim"></div>
+    <h2 class="stag dot" id="st" data-i="chain.k">Değer zincirimiz</h2>
+    <a class="skip" href="#about"><span data-i="chain.skip">Bölümü atla</span><svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v12M4 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+    <div class="sx" id="sx">
+    <div class="cap on"><h3 class="dot" data-i="scenes.0.0">Tarım</h3><p class="sd" data-i="scenes.0.1">Üreticiden başlayan tedarik</p></div>
+    <div class="cap"><h3 class="dot" data-i="scenes.1.0">Emtia</h3><p class="sd" data-i="scenes.1.1">Dünya pazarlarında emtia alım satımı</p></div>
+    <div class="cap"><h3 class="dot" data-i="scenes.2.0">Sanayi</h3><p class="sd" data-i="scenes.2.1">Hammaddeden yem üretimine</p></div>
+    <div class="cap"><h3 class="dot" data-i="scenes.3.0">İthalat</h3><p class="sd" data-i="scenes.3.1">Dünyadan Türkiye’ye tüketici ürünleri</p></div>
+    <div class="cap"><h3 class="dot" data-i="scenes.4.0">Otomotiv</h3><p class="sd" data-i="scenes.4.1">Traktör ve tarım ekipmanları</p></div>
+    <div class="cap two"><h3 class="dot" data-i="scenes.5.0">Anne, Bebek ve Çocuk Ürünleri</h3><p class="sd" data-i="scenes.5.1">Kidsnjoy ile ana faaliyet alanımız</p></div>
+    <div class="cap"><h3 class="dot" data-i="scenes.6.0">Depo</h3><p class="sd" data-i="scenes.6.1">Perakendeye hazır stok ve dağıtım</p></div>
+    <div class="cap"><h3 class="dot" data-i="scenes.7.0">E-ticaret</h3><p class="sd" data-i="scenes.7.1">Siparişten kapıya teslimat</p></div>
+    </div>
+    <div class="route" id="route"><div class="ln"><div class="fl" id="rfill"></div></div>
+    <button type="button" data-n="0" style="left:0%" class="on" aria-current="step" data-i="scenes.0.0">Tarım</button>
+    <button type="button" data-n="1" style="left:14.286%" data-i="scenes.1.0">Emtia</button>
+    <button type="button" data-n="2" style="left:28.571%" data-i="scenes.2.0">Sanayi</button>
+    <button type="button" data-n="3" style="left:42.857%" data-i="scenes.3.0">İthalat</button>
+    <button type="button" data-n="4" style="left:57.143%" data-i="scenes.4.0">Otomotiv</button>
+    <button type="button" data-n="5" style="left:71.429%" data-i="scenes.5.2">Anne, bebek, çocuk</button>
+    <button type="button" data-n="6" style="left:85.714%" data-i="scenes.6.0">Depo</button>
+    <button type="button" data-n="7" style="left:100%" data-i="scenes.7.0">E-ticaret</button>
+    </div>
+   </div>
    <div id="gdot"></div>
    <svg id="slogo" viewBox="0 -50 640 210" aria-hidden="true">
     <clipPath id="wipe"><rect id="wr" x="-20" y="-70" width="0" height="250"/></clipPath>
     <g fill="none" stroke="currentColor" stroke-width="26" clip-path="url(#wipe)">
-     <path class="lt" pathLength="1" d="M13 0V50a37 37 0 0 0 74 0M87 0V100"/>
-     <path class="lt" pathLength="1" d="M135 100V0M135 50a37 37 0 0 1 74 0V100"/>
-     <path class="lt" pathLength="1" d="M257 36V100"/>
-     <path class="lt" pathLength="1" d="M316 -42V100M292 13H348"/>
-     <path class="lt" pathLength="1" d="M448.3 26.2A37 37 0 1 0 448.3 73.8"/>
-     <path class="lt" pathLength="1" d="M528 13a37 37 0 1 0 0.01 0"/>
+     <path d="M13 0V50a37 37 0 0 0 74 0M87 0V100"/>
+     <path d="M135 100V0M135 50a37 37 0 0 1 74 0V100"/>
+     <path d="M257 36V100"/>
+     <path d="M316 -42V100M292 13H348"/>
+     <path d="M448.3 26.2A37 37 0 1 0 448.3 73.8"/>
+     <path d="M528 13a37 37 0 1 0 0.01 0"/>
     </g>
     <circle id="idot" cx="257" cy="8" r="15" fill="#D6A461" opacity="0"/>
-    <circle id="fdot" cx="593" cy="87" r="13" fill="#D6A461" opacity="0"/>
+    <circle id="fdot" cx="593" cy="87" r="13" fill="#D6A461"/>
     <text x="606" y="150" text-anchor="end" fill="#D6A461" font-family="Outfit,sans-serif" font-weight="600" font-size="30" letter-spacing="7">TRADE</text>
    </svg>
   </div>
@@ -233,45 +324,64 @@ footer a:hover{color:#F3F3F3}
 
  <section class="band" id="about">
   <div class="wrap">
-   <h2 class="h2 dot" data-i="about.h"></h2>
-   <div class="about">
-    <div><p class="lead" data-i="about.p1"></p><p class="mut" data-i="about.p2"></p></div>
-    <dl class="facts">
-     <div><dt>50+</dt><dd data-i="about.f0"></dd></div>
-     <div><dt>8</dt><dd data-i="about.f1"></dd></div>
-     <div><dt>2</dt><dd data-i="about.f2"></dd></div>
-    </dl>
-   </div>
-   <h3 class="tlh" data-i="tl.h"></h3>
-   <ol class="tl" id="tl"></ol>
-   <div class="why"><p class="wk" data-i="why.k"></p><p class="wt" data-i="why.t"></p></div>
+   <h2 class="h2 dot" data-i="about.h">Hakkımızda</h2>
+   <div class="about"><p class="lead" data-i="about.p1">Unitco Trade, Ünal ailesinin tarım, yem üretimi ve ticaret alanlarında elli yılı aşan birikimi üzerine 2024 yılında kurulmuş bir ithalat ve ticaret şirketidir. Şirketin ana faaliyet alanını, Kidsnjoy markasıyla yürütülen anne, bebek ve çocuk ürünleri oluşturmaktadır.</p><p class="mut" data-i="about.p2">Şirket, Gülümoğlu Yem ve UNL Commodities ile aynı aile çatısı altında faaliyet göstermektedir. Tarımdan sanayiye, ithalattan e-&#8288;ticarete uzanan sekiz faaliyet alanı, üretimden son tüketiciye kadar değer zincirinin bütününü kapsamaktadır.</p></div>
+   <dl class="facts">
+    <div><dt>50+</dt><dd data-i="about.f0">Yıllık sektör tecrübesi</dd></div>
+    <div><dt>8</dt><dd data-i="about.f1">Faaliyet alanı</dd></div>
+    <div><dt>2</dt><dd data-i="about.f2">Tüketici markası</dd></div>
+   </dl>
+   <h3 class="tlh" data-i="tl.h">Yolculuğumuz</h3>
+   <ol class="tl" id="tl">
+    <li><b data-i="tl.0.0">1970’ler</b><h4 data-i="tl.0.1">Tarımsal faaliyetlerin başlangıcı</h4><p data-i="tl.0.2">Ünal ailesi, çiftçilik ve ikinci el traktör alım satımı ile tarım sektöründeki faaliyetlerine başlamıştır.</p></li>
+    <li><b data-i="tl.1.0">1990’lar</b><h4 data-i="tl.1.1">Türk Traktör bayiliğinin alınması</h4><p data-i="tl.1.2">Traktör ticaretindeki birikim, Karadeniz Ticaret şirketi ile Türk Traktör bayiliğinin alınmasıyla yetkili bayilik düzeyine taşınmıştır.</p></li>
+    <li><b data-i="tl.2.0">1991</b><h4 data-i="tl.2.1">Ünal Yem’in kuruluşu</h4><p data-i="tl.2.2">Hayvancılık sektörünün ihtiyaçlarına yönelik yem üretimi amacıyla Ünal Yem kurulmuştur.</p></li>
+    <li><b data-i="tl.3.0">2011</b><h4 data-i="tl.3.1">Ünal Yem pay devri ve Gülümoğlu Yem’in kuruluşu</h4><p data-i="tl.3.2">Ünal Yem’deki payların devredilmesinin ardından, yem üretimi faaliyetleri aileye ait Gülümoğlu Yem çatısı altında sürdürülmüştür.</p></li>
+    <li><b data-i="tl.4.0">2024</b><h4 data-i="tl.4.1">Unitco Trade’in kuruluşu</h4><p data-i="tl.4.2">Ailenin ticaret alanındaki birikimi, ithalat ve ticaret şirketi Unitco Trade ile yeni bir yapıya taşınmıştır.</p></li>
+    <li><b data-i="tl.5.0">2025</b><h4 data-i="tl.5.1">UNL Commodities’in kuruluşu</h4><p data-i="tl.5.2">Tarımsal emtia ticareti alanında faaliyet göstermek üzere UNL Commodities kurulmuş; böylece hammadde kullanımının yanı sıra hammadde tedariki de faaliyet kapsamına alınmıştır.</p></li>
+    <li><b data-i="tl.6.0">Bugün</b><h4 data-i="tl.6.1">Sekiz alan, tek yapı</h4><p data-i="tl.6.2">Kidsnjoy ile anne, bebek ve çocuk ürünlerinde, UNL Commodities ile tarımsal emtia ticaretinde olmak üzere sekiz alandaki faaliyetler tek yapı altında yürütülmektedir.</p></li>
+   </ol>
+   <div class="why"><h3 class="tlh" data-i="why.k">Neden Unitco</h3><p class="wt" data-i="why.t">Üretimden satışa, sürecin her aşamasında doğrudan deneyime sahibiz.</p></div>
   </div>
  </section>
 
  <section class="band alt" id="areas">
   <div class="wrap">
-   <h2 class="h2 dot" data-i="areas.h"></h2>
-   <div class="areas" id="areaList"></div>
+   <h2 class="h2 dot" data-i="areas.h">Faaliyet alanlarımız</h2>
+   <div class="areas" id="areaList">
+    <article class="area"><div class="ic"><svg viewBox="0 0 320 170" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 140H310"/><path d="M30 140V40H190V140M50 128V70H130V128M144 140V76H176V140M54 100H126"/><path d="M30 40L40 56L50 40L60 56L70 40L80 56L90 40L100 56L110 40L120 56L130 40L140 56L150 40L160 56L170 40L180 56L190 40"/><path style="fill:var(--bg)" d="M206 100H274Q274 124 252 124H228Q206 124 206 100Z"/><path d="M274 100L290 76H300M224 124L216 132M262 124L270 132"/><circle style="fill:var(--bg)" cx="216" cy="132" r="8"/><circle style="fill:var(--bg)" cx="270" cy="132" r="8"/><path d="M62 100V86H78V100M92 100V80H104V100"/></g><path d="M206 100A36 36 0 0 1 242 64V100Z" fill="#D6A461"/></svg></div><div class="tx"><h3 data-i="areas.0.1">Anne, Bebek ve Çocuk Ürünleri</h3><p class="sub" data-i="areas.0.2">Ana faaliyet alanımız</p><p class="desc" data-i="areas.0.3">Kidsnjoy markamızla anne, bebek ve çocuk ürünleri ile gereçlerini tedarik ediyor ve satışa sunuyoruz.</p><div class="links"><a href="https://kidsnjoystore.com">Kidsnjoy<span><svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a></div></div></article>
+    <article class="area"><div class="ic"><svg viewBox="0 0 320 170" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 120H310"/><path class="f2" d="M104 120L-80 170"/><path class="f2" d="M118 120L-20 170"/><path class="f2" d="M132 120L40 170"/><path class="f2" d="M146 120L100 170"/><path class="f2" d="M160 120L160 170"/><path class="f2" d="M174 120L220 170"/><path class="f2" d="M188 120L280 170"/><path class="f2" d="M202 120L340 170"/><path class="f2" d="M216 120L400 170"/><path d="M60 120V36M60 50Q51 48 53 38Q58 42 60 50M60 59Q69 57 67 47Q62 51 60 59M60 68Q51 66 53 56Q58 60 60 68M60 77Q69 75 67 65Q62 69 60 77"/><path d="M92 120V22M92 36Q83 34 85 24Q90 28 92 36M92 45Q101 43 99 33Q94 37 92 45M92 54Q83 52 85 42Q90 46 92 54M92 63Q101 61 99 51Q94 55 92 63"/><path d="M124 120V36M124 50Q115 48 117 38Q122 42 124 50M124 59Q133 57 131 47Q126 51 124 59M124 68Q115 66 117 56Q122 60 124 68M124 77Q133 75 131 65Q126 69 124 77"/><path d="M156 120V22M156 36Q147 34 149 24Q154 28 156 36M156 45Q165 43 163 33Q158 37 156 45M156 54Q147 52 149 42Q154 46 156 54M156 63Q165 61 163 51Q158 55 156 63"/></g><circle cx="236" cy="72" r="16" fill="#D6A461"/></svg></div><div class="tx"><h3 data-i="areas.1.1">Tarım</h3><p class="sub" data-i="areas.1.2">1970’lerden bu yana</p><p class="desc" data-i="areas.1.3">Çiftçilikle başlayan geçmişimizle tahıl, yağlı tohum ve yem bitkilerinde üreticilerle çalışıyor, ürünü hasattan itibaren kaynağında takip ediyoruz.</p></div></article>
+    <article class="area"><div class="ic"><svg viewBox="0 0 320 170" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 118H310"/><path d="M40 104H270L288 94L278 132H50Z"/><path d="M50 104V66H86V104M58 66V54H70V66"/><path d="M132 104V78L150 86"/><path d="M178 104V78L196 86"/><path d="M224 104V78L242 86"/><path class="f2" d="M20 140h24M70 140h24M130 140h24M196 140h24M256 140h24M40 156h34M120 156h34M210 156h34"/></g><rect x="100" y="96" width="30" height="8" fill="#D6A461"/><rect x="142" y="96" width="30" height="8" fill="#D6A461"/><rect x="184" y="96" width="30" height="8" fill="#D6A461"/><rect x="226" y="96" width="30" height="8" fill="#D6A461"/></svg></div><div class="tx"><h3 data-i="areas.2.1">Ticaret</h3><p class="desc" data-i="areas.2.3">Tahıl, küspe ve yem hammaddelerini dünya pazarlarından alıyor, ihtiyaç duyulan yere ulaştırıyoruz.</p><div class="links"><a href="https://unlcommodities.com">UNL Commodities<span><svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a></div></div></article>
+    <article class="area"><div class="ic"><svg viewBox="0 0 320 170" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 140H310"/><path d="M40 140V56L54 44L68 56V140M40 84H68M40 112H68"/><path d="M74 140V56L88 44L102 56V140M74 84H102M74 112H102"/><path d="M108 140V56L122 44L136 56V140M108 84H136M108 112H136"/><path d="M150 140V30H198V140M160 54H188M160 74H188M160 94H188"/><path d="M198 140V88L226 76V88L254 76V88L282 76V140"/><path d="M122 46L150 36"/></g><circle cx="174" cy="18" r="7" fill="#D6A461"/></svg></div><div class="tx"><h3 data-i="areas.3.1">Sanayi</h3><p class="desc" data-i="areas.3.3">Çorum’daki tesisimizde büyükbaş, küçükbaş ve kanatlı yemi üretiyor, ticaretini yaptığımız hammaddeyi kendimiz işliyoruz.</p><div class="links"><a href="https://gulumogluyem.com.tr">Gülümoğlu Yem<span><svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a></div></div></article>
+    <article class="area"><div class="ic"><svg viewBox="0 0 320 170" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 130H310"/><path d="M96 130V40M150 130V40M30 40H190M96 40L123 14L150 40M123 14L30 40M123 14L190 40M96 92L150 70M96 70L150 92"/><path d="M60 40V70"/><rect x="200" y="94" width="38" height="34" rx="2"/><rect x="240" y="94" width="38" height="34" rx="2"/><rect x="280" y="94" width="38" height="34" rx="2"/><rect x="220" y="58" width="38" height="34" rx="2"/><rect x="260" y="58" width="38" height="34" rx="2"/></g><rect x="42" y="70" width="36" height="22" rx="2" fill="#D6A461"/></svg></div><div class="tx"><h3 data-i="areas.4.1">İthalat</h3><p class="desc" data-i="areas.4.3">Tüketici ürünlerini yurt dışındaki üreticilerden getiriyor, kendi markalarımızla satış kanalına ulaştırıyoruz.</p><div class="links"><em>Sipnjoy · <span data-i="soon">Site yakında</span></em></div></div></article>
+    <article class="area"><div class="ic"><svg viewBox="0 0 320 170" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 130H310"/><path d="M20 120H72L80 104M30 120V132M46 120V132M62 120V132"/><path style="fill:var(--bg)" d="M96 82V36H150V82"/><path d="M88 36H158M104 44H142V80"/><path style="fill:var(--bg)" d="M150 82H236Q244 82 244 90V110H150Z"/><path d="M212 82V60"/><circle style="fill:var(--bg)" cx="122" cy="100" r="30"/><circle cx="122" cy="100" r="10"/><circle style="fill:var(--bg)" cx="222" cy="114" r="16"/><circle cx="222" cy="114" r="5"/></g><circle cx="123" cy="29" r="5" fill="#D6A461"/></svg></div><div class="tx"><h3 data-i="areas.5.1">Otomotiv</h3><p class="sub" data-i="areas.5.2">Traktör ve tarım ekipmanları</p><p class="desc" data-i="areas.5.3">Traktör ve tarım ekipmanlarının ticaretini yapıyor, üreticiyi sahada ihtiyaç duyduğu makineyle buluşturuyoruz.</p></div></article>
+    <article class="area"><div class="ic"><svg viewBox="0 0 320 170" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 140H310"/><path d="M30 140V62L150 34L270 62V140"/><path d="M56 140V78M110 140V78M164 140V78M56 112H164M56 80H164"/><path d="M64 112V94H86V112M118 112V96H140V112M64 140V122H86V140M118 80V64H140V80"/><path d="M220 140V92M226 132H262V112H248L242 98H226"/><path d="M220 134H194"/><circle style="fill:var(--bg)" cx="234" cy="136" r="6"/><circle style="fill:var(--bg)" cx="256" cy="136" r="6"/></g><rect x="195" y="110" width="24" height="22" rx="2" fill="#D6A461"/></svg></div><div class="tx"><h3 data-i="areas.6.1">Depo</h3><p class="desc" data-i="areas.6.3">Perakende satış için stoklarımızı depomuzda tutuyor, mağazalara ve satış noktalarına dağıtıyoruz.</p></div></article>
+    <article class="area"><div class="ic"><svg viewBox="0 0 320 170" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 150H310"/><path d="M110 20H170Q182 20 182 32V138Q182 150 170 150H110Q98 150 98 138V32Q98 20 110 20Z"/><path d="M108 40H136V70H108ZM144 40H172V70H144ZM108 78H136V108H108Z"/><path d="M220 150V112H272V150ZM220 124H272"/></g><rect x="144" y="78" width="28" height="30" rx="2" fill="#D6A461"/><rect x="108" y="120" width="64" height="14" rx="7" fill="#D6A461"/></svg></div><div class="tx"><h3 data-i="areas.7.1">E-ticaret</h3><p class="desc" data-i="areas.7.3">Ürünlerimizi çevrim içi satış kanallarında sunuyor, siparişi depodan müşterinin kapısına ulaştırıyoruz.</p></div></article>
+   </div>
   </div>
  </section>
 
  <section class="band" id="approach">
   <div class="wrap">
-   <h2 class="h2 dot" data-i="ap.h"></h2>
-   <div class="ap" id="apList"></div>
+   <h2 class="h2 dot" data-i="ap.h">Nasıl çalışıyoruz</h2>
+   <div class="ap" id="apList">
+    <div><h3 data-i="ap.0.0">Kaynağı yakından tanırız</h3><p data-i="ap.0.1">Çalıştığımız üreticileri ziyaret eder, numune ve belgeleri sevkiyattan önce kontrol ederiz.</p></div>
+    <div><h3 data-i="ap.1.0">Süreci tek elden yürütürüz</h3><p data-i="ap.1.1">Sözleşme, lojistik ve gümrük aynı ekipte; muhatabınız baştan sona değişmez.</p></div>
+    <div><h3 data-i="ap.2.0">Uzun vadeli çalışırız</h3><p data-i="ap.2.1">Tek seferlik işlemler yerine, iş ortaklarımızla her sezon birlikte büyüyen ilişkiler kurarız.</p></div>
+   </div>
   </div>
  </section>
 
  <section class="band contact" id="contact">
   <div class="wrap grid">
    <div>
-    <h2 class="h2 dot" data-i="ct.h"></h2>
-    <p class="lead" data-i="ct.p"></p>
-    <p class="mail" id="mail">info@unitcotrade.com</p>
-    <div class="row"><button class="btn p" id="copy" data-i="ct.copy"></button><a class="btn s" href="mailto:info@unitcotrade.com" data-i="ct.write"></a><span class="ok" id="ok" role="status"></span></div>
+    <h2 class="h2 dot" data-i="ct.h">Birlikte çalışalım</h2>
+    <p class="lead" data-i="ct.p">Tedarik, distribütörlük ve iş birliği talepleriniz için bize yazın.</p>
    </div>
    <div>
-    <div class="addr"><b data-i="ct.hq"></b><span data-i="ct.addr"></span></div>
+    <p class="mail" id="mail">info@unitcotrade.com</p>
+    <div class="row"><button class="btn p" id="copy"><span data-i="ct.copy">Adresi kopyala</span><span aria-hidden="true" data-i="ct.copied">Kopyalandı</span></button><a class="btn s" href="mailto:info@unitcotrade.com" data-i="ct.write">E-posta gönder</a><span class="sr" id="ok" role="status"></span></div>
+    <div class="addr"><b data-i="ct.hq">Merkez</b><span data-i="ct.addr">Öğretmenler Cad. No:6, Cubes Ankara B Blok 72, Çukurambar, Ankara</span></div>
    </div>
   </div>
  </section>
@@ -279,23 +389,28 @@ footer a:hover{color:#F3F3F3}
 <footer>
  <div class="wrap">
   <svg viewBox="0 -46 640 150" role="img" aria-label="Unitco Trade"><use href="#mk" x="0" y="-46" width="640" height="150"/></svg>
-  <a href="https://unlcommodities.com">UNL Commodities</a><a href="https://gulumogluyem.com.tr">Gülümoğlu Yem</a><a href="https://kidsnjoystore.com">Kidsnjoy</a>
-  <span data-i="ft.c"></span>
+  <div class="fl"><a href="https://unlcommodities.com">UNL Commodities</a><a href="https://gulumogluyem.com.tr">Gülümoğlu Yem</a><a href="https://kidsnjoystore.com">Kidsnjoy</a></div>
+  <span class="cp" data-i="ft.c">© 2026 Unitco Trade</span>
  </div>
 </footer>
 
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/land.js"></script>
 <script>
 {
+/* text: Turkish is also written into the HTML above (tools/check-i18n.mjs keeps the two in step) */
 const T={
-tr:{'nav.chain':'Değer zinciri','nav.about':'Hakkımızda','nav.areas':'Faaliyet alanları','nav.approach':'Yaklaşımımız','nav.contact':'İletişim','nav.menu':'Menü',
-'hero.h':'Kaynaktan rafa, tek çatı altında','hero.p':'Unitco Trade; anne, bebek ve çocuk ürünlerinden tarıma sekiz alanda faaliyet gösteren bir ticaret grubudur.','hero.b1':'Değer zincirimizi görün','hero.b2':'İletişime geçin','hero.cue':'Aşağı kaydırın',
-'chain.k':'Değer zincirimiz','chain.tag':'Tarım · Ticaret · Sanayi · İthalat · Otomotiv · Anne, Bebek ve Çocuk · Depo · E-ticaret',
-'about.h':'Hakkımızda','about.p1':'Unitco Trade, Ünal ailesinin tarım, yem ve ticaret alanındaki elli yılı aşkın deneyimi üzerine 2024’te kurulan bir ithalat ve ticaret şirketidir. Ana faaliyet alanımız Kidsnjoy markasıyla anne, bebek ve çocuk ürünleridir.','about.p2':'Gülümoğlu Yem ve UNL Commodities ile aynı aile çatısı altında; tarımdan sanayiye, ithalattan e-ticarete sekiz alanda, tarladan kapıya uzanan bir değer zincirinin içindeyiz.','about.f0':'Yıllık sektör tecrübesi','about.f1':'Faaliyet alanı','about.f2':'Tüketici markası',
-'tl.h':'Yolculuğumuz','why.k':'Neden Unitco','why.t':'Zincirin her halkasında bulunduk.',
-tl:[['1970’ler','Tarlada başlayan yolculuk','Ünal ailesinin tarımdaki yolculuğu çiftçilikle başladı; aynı yıllarda traktör alım satımı ve bayilik faaliyetleri eklendi. Bu birikim bugün tarım ve otomotiv alanlarımızda sürüyor.'],['1990’lar','Yem sektöründe deneyim','Hayvancılığın ihtiyaçlarına cevap vermek için yem üretimine adım atıldı; sektörde önemli bir deneyim ve yetkinlik kazanıldı.'],['2011','Gülümoğlu Yem','Edinilen deneyim, aileye ait yem üretim markası Gülümoğlu Yem ile kendi çatısı altında devam etti.'],['2024','Unitco Trade kuruldu','Ailenin ticaret birikimi, ithalat ve ticaret şirketi Unitco Trade ile yeni bir yapıya kavuştu.'],['2025','UNL Commodities','Tarımsal emtia ticareti için UNL Commodities kuruldu; hammaddeyi kullanan taraftan tedarik eden tarafa geçtik.'],['Bugün','Sekiz alan, tek yapı','Kidsnjoy ile anne, bebek ve çocuk ürünlerinde, UNL Commodities ile tarımsal emtia ticaretinde; sekiz alanda tek yapı altında çalışıyoruz.']],
+tr:{'title':'Unitco Trade | Değer zincirinin her halkasında','skip':'İçeriğe geç','nav.label':'Ana menü','nav.chain':'Değer zinciri','nav.about':'Hakkımızda','nav.areas':'Faaliyet alanları','nav.approach':'Yaklaşımımız','nav.contact':'İletişim','nav.menu':'Menü',
+'hero.h':'Değer zincirinin her halkasında','hero.p':'Unitco Trade; anne, bebek ve çocuk ürünlerinden tarıma sekiz alanda faaliyet gösteren bir ticaret grubudur.','hero.b1':'Değer zincirimizi görün','hero.b2':'İletişime geçin','hero.cue':'Aşağı kaydırın',
+'chain.k':'Değer zincirimiz','chain.skip':'Bölümü atla','chain.tag':'Tarım · Emtia · Sanayi · İthalat · Otomotiv · Anne, Bebek ve Çocuk · Depo · E-ticaret',
+'about.h':'Hakkımızda','about.p1':'Unitco Trade, Ünal ailesinin tarım, yem üretimi ve ticaret alanlarında elli yılı aşan birikimi üzerine 2024 yılında kurulmuş bir ithalat ve ticaret şirketidir. Şirketin ana faaliyet alanını, Kidsnjoy markasıyla yürütülen anne, bebek ve çocuk ürünleri oluşturmaktadır.','about.p2':'Şirket, Gülümoğlu Yem ve UNL Commodities ile aynı aile çatısı altında faaliyet göstermektedir. Tarımdan sanayiye, ithalattan e-\u2060ticarete uzanan sekiz faaliyet alanı, üretimden son tüketiciye kadar değer zincirinin bütününü kapsamaktadır.','about.f0':'Yıllık sektör tecrübesi','about.f1':'Faaliyet alanı','about.f2':'Tüketici markası',
+'tl.h':'Yolculuğumuz','why.k':'Neden Unitco','why.t':'Üretimden satışa, sürecin her aşamasında doğrudan deneyime sahibiz.',
+tl:[['1970’ler','Tarımsal faaliyetlerin başlangıcı','Ünal ailesi, çiftçilik ve ikinci el traktör alım satımı ile tarım sektöründeki faaliyetlerine başlamıştır.'],['1990’lar','Türk Traktör bayiliğinin alınması','Traktör ticaretindeki birikim, Karadeniz Ticaret şirketi ile Türk Traktör bayiliğinin alınmasıyla yetkili bayilik düzeyine taşınmıştır.'],['1991','Ünal Yem’in kuruluşu','Hayvancılık sektörünün ihtiyaçlarına yönelik yem üretimi amacıyla Ünal Yem kurulmuştur.'],['2011','Ünal Yem pay devri ve Gülümoğlu Yem’in kuruluşu','Ünal Yem’deki payların devredilmesinin ardından, yem üretimi faaliyetleri aileye ait Gülümoğlu Yem çatısı altında sürdürülmüştür.'],['2024','Unitco Trade’in kuruluşu','Ailenin ticaret alanındaki birikimi, ithalat ve ticaret şirketi Unitco Trade ile yeni bir yapıya taşınmıştır.'],['2025','UNL Commodities’in kuruluşu','Tarımsal emtia ticareti alanında faaliyet göstermek üzere UNL Commodities kurulmuş; böylece hammadde kullanımının yanı sıra hammadde tedariki de faaliyet kapsamına alınmıştır.'],['Bugün','Sekiz alan, tek yapı','Kidsnjoy ile anne, bebek ve çocuk ürünlerinde, UNL Commodities ile tarımsal emtia ticaretinde olmak üzere sekiz alandaki faaliyetler tek yapı altında yürütülmektedir.']],
 'areas.h':'Faaliyet alanlarımız','ap.h':'Nasıl çalışıyoruz',
 'ct.h':'Birlikte çalışalım','ct.p':'Tedarik, distribütörlük ve iş birliği talepleriniz için bize yazın.','ct.copy':'Adresi kopyala','ct.write':'E-posta gönder','ct.copied':'Kopyalandı','ct.hq':'Merkez','ct.addr':'Öğretmenler Cad. No:6, Cubes Ankara B Blok 72, Çukurambar, Ankara','ft.c':'© 2026 Unitco Trade','soon':'Site yakında',
-scenes:[['Tarım','Üreticiden başlayan tedarik'],['Ticaret','Dünya pazarlarında emtia alım satımı'],['Sanayi','Hammaddeden yem üretimine'],['İthalat','Dünyadan Türkiye’ye tüketici ürünleri'],['Otomotiv','Traktör ve tarım ekipmanları'],['Anne, Bebek ve Çocuk Ürünleri','Kidsnjoy ile ana faaliyet alanımız','Anne, bebek, çocuk'],['Depo','Perakendeye hazır stok ve dağıtım'],['E-ticaret','Siparişten kapıya teslimat']],
+scenes:[['Tarım','Üreticiden başlayan tedarik'],['Emtia','Dünya pazarlarında emtia alım satımı'],['Sanayi','Hammaddeden yem üretimine'],['İthalat','Dünyadan Türkiye’ye tüketici ürünleri'],['Otomotiv','Traktör ve tarım ekipmanları'],['Anne, Bebek ve Çocuk Ürünleri','Kidsnjoy ile ana faaliyet alanımız','Anne, bebek, çocuk'],['Depo','Perakendeye hazır stok ve dağıtım'],['E-ticaret','Siparişten kapıya teslimat']],
 areas:[['baby','Anne, Bebek ve Çocuk Ürünleri','Ana faaliyet alanımız','Kidsnjoy markamızla anne, bebek ve çocuk ürünleri ile gereçlerini tedarik ediyor ve satışa sunuyoruz.',[['Kidsnjoy','https://kidsnjoystore.com']]],
 ['farm','Tarım','1970’lerden bu yana','Çiftçilikle başlayan geçmişimizle tahıl, yağlı tohum ve yem bitkilerinde üreticilerle çalışıyor, ürünü hasattan itibaren kaynağında takip ediyoruz.',[]],
 ['ship','Ticaret','','Tahıl, küspe ve yem hammaddelerini dünya pazarlarından alıyor, ihtiyaç duyulan yere ulaştırıyoruz.',[['UNL Commodities','https://unlcommodities.com']]],
@@ -305,15 +420,15 @@ areas:[['baby','Anne, Bebek ve Çocuk Ürünleri','Ana faaliyet alanımız','Kid
 ['depot','Depo','','Perakende satış için stoklarımızı depomuzda tutuyor, mağazalara ve satış noktalarına dağıtıyoruz.',[]],
 ['shop','E-ticaret','','Ürünlerimizi çevrim içi satış kanallarında sunuyor, siparişi depodan müşterinin kapısına ulaştırıyoruz.',[]]],
 ap:[['Kaynağı yakından tanırız','Çalıştığımız üreticileri ziyaret eder, numune ve belgeleri sevkiyattan önce kontrol ederiz.'],['Süreci tek elden yürütürüz','Sözleşme, lojistik ve gümrük aynı ekipte; muhatabınız baştan sona değişmez.'],['Uzun vadeli çalışırız','Tek seferlik işlemler yerine, iş ortaklarımızla her sezon birlikte büyüyen ilişkiler kurarız.']]},
-en:{'nav.chain':'Value chain','nav.about':'About','nav.areas':'What we do','nav.approach':'Our approach','nav.contact':'Contact','nav.menu':'Menu',
-'hero.h':'From source to shelf, under one roof','hero.p':'Unitco Trade is a trading group active in eight areas, from mother, baby and kids products to agriculture.','hero.b1':'See our value chain','hero.b2':'Get in touch','hero.cue':'Scroll down',
-'chain.k':'Our value chain','chain.tag':'Agriculture · Trade · Industry · Imports · Automotive · Mother, Baby & Kids · Warehousing · E-commerce',
-'about.h':'About us','about.p1':'Unitco Trade is an import and trading company founded in 2024 on the Ünal family’s more than fifty years in agriculture, animal feed and trade. Our core business is mother, baby and kids products under the Kidsnjoy brand.','about.p2':'Under the same family roof as Gülümoğlu Yem and UNL Commodities, we work across eight areas, from agriculture and industry to imports and e-commerce, in a value chain that runs from field to door.','about.f0':'Years of industry experience','about.f1':'Business areas','about.f2':'Consumer brands',
-'tl.h':'Our journey','why.k':'Why Unitco','why.t':'We have stood at every link of the chain.',
-tl:[['1970s','Rooted in the field','The Ünal family’s journey in agriculture began with farming; in the same decade it added tractor trading and dealerships. That experience continues today in our agriculture and automotive businesses.'],['1990s','Experience in feed','The family moved into feed production to meet the needs of livestock farming, building real expertise in the sector.'],['2011','Gülümoğlu Yem','That experience continued under the family’s own feed brand, Gülümoğlu Yem.'],['2024','Unitco Trade founded','The family’s trading experience took a new shape with the founding of Unitco Trade, an import and trading company.'],['2025','UNL Commodities','UNL Commodities was founded for agricultural commodity trade, moving us from the side that uses raw materials to the side that supplies them.'],['Today','Eight areas, one structure','With Kidsnjoy in mother, baby and kids products and UNL Commodities in agricultural commodity trade, we work across eight areas under one structure.']],
+en:{'title':'Unitco Trade | At every link of the value chain','skip':'Skip to content','nav.label':'Main menu','nav.chain':'Value chain','nav.about':'About','nav.areas':'What we do','nav.approach':'Our approach','nav.contact':'Contact','nav.menu':'Menu',
+'hero.h':'At every link of the value chain','hero.p':'Unitco Trade is a trading group active in eight areas, from mother, baby and kids products to agriculture.','hero.b1':'See our value chain','hero.b2':'Get in touch','hero.cue':'Scroll down',
+'chain.k':'Our value chain','chain.skip':'Skip section','chain.tag':'Agriculture · Commodities · Industry · Imports · Automotive · Mother, Baby & Kids · Warehousing · E-commerce',
+'about.h':'About us','about.p1':'Unitco Trade is an import and trading company established in 2024 on the Ünal family’s more than fifty years of experience in agriculture, feed production and trade. Its core business is mother, baby and kids products, carried out under the Kidsnjoy brand.','about.p2':'The company operates under the same family umbrella as Gülümoğlu Yem and UNL Commodities. Its eight business areas, from agriculture and industry to imports and e-commerce, cover the entire value chain from production to the end consumer.','about.f0':'Years of industry experience','about.f1':'Business areas','about.f2':'Consumer brands',
+'tl.h':'Our journey','why.k':'Why Unitco','why.t':'First-hand experience at every stage, from production to sale.',
+tl:[['1970s','The start of agricultural activities','The Ünal family entered the agricultural sector through farming and the trade of second-hand tractors.'],['1990s','Türk Traktör dealership','Experience in tractor trading was carried to authorised-dealer level when the Türk Traktör dealership was obtained through the company Karadeniz Ticaret.'],['1991','Ünal Yem established','Ünal Yem was established to produce feed for the needs of the livestock sector.'],['2011','Transfer of Ünal Yem shares and founding of Gülümoğlu Yem','Following the transfer of the shares in Ünal Yem, feed production continued under the family-owned Gülümoğlu Yem.'],['2024','Unitco Trade established','The family’s trading experience was carried into a new structure with Unitco Trade, an import and trading company.'],['2025','UNL Commodities established','UNL Commodities was established to trade agricultural commodities, adding the supply of raw materials to their use.'],['Today','Eight areas, one structure','Activities in eight areas, including mother, baby and kids products with Kidsnjoy and agricultural commodity trade with UNL Commodities, are carried out under one structure.']],
 'areas.h':'What we do','ap.h':'How we work',
 'ct.h':'Let’s work together','ct.p':'Write to us about sourcing, distribution and partnership requests.','ct.copy':'Copy address','ct.write':'Send email','ct.copied':'Copied','ct.hq':'Head office','ct.addr':'Öğretmenler Cad. No:6, Cubes Ankara B Blok 72, Çukurambar, Ankara, Türkiye','ft.c':'© 2026 Unitco Trade','soon':'Website coming soon',
-scenes:[['Agriculture','Supply that starts with the grower'],['Trade','Commodity trading across world markets'],['Industry','From raw material to feed production'],['Imports','Consumer goods from the world to Türkiye'],['Automotive','Tractors and farm equipment'],['Mother, Baby & Kids Products','Our core business, with Kidsnjoy','Mother, baby & kids'],['Warehousing','Retail-ready stock and distribution'],['E-commerce','From order to doorstep']],
+scenes:[['Agriculture','Supply that starts with the grower'],['Commodities','Commodity trading across world markets'],['Industry','From raw material to feed production'],['Imports','Consumer goods from the world to Türkiye'],['Automotive','Tractors and farm equipment'],['Mother, Baby & Kids Products','Our core business, with Kidsnjoy','Mother, baby & kids'],['Warehousing','Retail-ready stock and distribution'],['E-commerce','From order to doorstep']],
 areas:[['baby','Mother, Baby & Kids Products','Our core business · juvenile products','Under our Kidsnjoy brand we source and sell products and gear for mothers, babies and children.',[['Kidsnjoy','https://kidsnjoystore.com']]],
 ['farm','Agriculture','Since the 1970s','Drawing on roots in farming, we work with growers of grains, oilseeds and feed crops, following the product at its source from harvest onward.',[]],
 ['ship','Trade','','We buy grains, oilseed meals and feed ingredients on world markets and deliver them where they are needed.',[['UNL Commodities','https://unlcommodities.com']]],
@@ -324,92 +439,193 @@ areas:[['baby','Mother, Baby & Kids Products','Our core business · juvenile pro
 ['shop','E-commerce','','We offer our products through online sales channels and deliver each order from our warehouse to the customer’s door.',[]]],
 ap:[['We know the source','We visit the producers we work with and check samples and documents before shipment.'],['One team, start to finish','Contracts, logistics and customs sit in one team; your contact stays the same throughout.'],['We work for the long term','Rather than one-off deals, we build relationships that grow with our partners season after season.']]}};
 
-/* card illustrations: same line language as the value chain */
-const ST='fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"',BG='style="fill:var(--bg)"';
-const ICON={
-farm:'<svg viewBox="0 0 320 170" aria-hidden="true"><g '+ST+'><path d="M10 120H310"/>'+[-4,-3,-2,-1,0,1,2,3,4].map(i=>'<path opacity=".35" d="M'+(160+i*14)+' 120L'+(160+i*60)+' 170"/>').join('')+[60,92,124,156].map((x,j)=>{const h=70+j%2*14,t=120-h;let d='M'+x+' 120V'+(t-14);for(let g=0;g<4;g++){const y=t+g*9,k=g%2?1:-1;d+='M'+x+' '+y+'Q'+(x+k*9)+' '+(y-2)+' '+(x+k*7)+' '+(y-12)+'Q'+(x+k*2)+' '+(y-8)+' '+x+' '+y}return '<path d="'+d+'"/>'}).join('')+'</g><circle cx="236" cy="72" r="16" fill="#D6A461"/></svg>',
-ship:'<svg viewBox="0 0 320 170" aria-hidden="true"><g '+ST+'><path d="M10 118H310"/><path d="M40 104H270L288 94L278 132H50Z"/><path d="M50 104V66H86V104M58 66V54H70V66"/>'+[0,1,2].map(i=>'<path d="M'+(132+i*46)+' 104V78L'+(150+i*46)+' 86"/>').join('')+'<path opacity=".35" d="M20 140h24M70 140h24M130 140h24M196 140h24M256 140h24M40 156h34M120 156h34M210 156h34"/></g>'+[0,1,2,3].map(i=>'<rect x="'+(100+i*42)+'" y="96" width="30" height="8" fill="#D6A461"/>').join('')+'</svg>',
-mill:'<svg viewBox="0 0 320 170" aria-hidden="true"><g '+ST+'><path d="M10 140H310"/>'+[0,1,2].map(i=>{const x=40+i*34;return '<path d="M'+x+' 140V56L'+(x+14)+' 44L'+(x+28)+' 56V140M'+x+' 84H'+(x+28)+'M'+x+' 112H'+(x+28)+'"/>'}).join('')+'<path d="M150 140V30H198V140M160 54H188M160 74H188M160 94H188"/><path d="M198 140V88L226 76V88L254 76V88L282 76V140"/><path d="M122 46L150 36"/></g><circle cx="174" cy="18" r="7" fill="#D6A461"/></svg>',
-port:'<svg viewBox="0 0 320 170" aria-hidden="true"><g '+ST+'><path d="M10 130H310"/><path d="M96 130V40M150 130V40M30 40H190M96 40L123 14L150 40M123 14L30 40M123 14L190 40M96 92L150 70M96 70L150 92"/><path d="M60 40V70"/>'+[[200,94],[240,94],[280,94],[220,58],[260,58]].map(c=>'<rect x="'+c[0]+'" y="'+c[1]+'" width="38" height="34" rx="2"/>').join('')+'</g><rect x="42" y="70" width="36" height="22" rx="2" fill="#D6A461"/></svg>',
-tractor:'<svg viewBox="0 0 320 170" aria-hidden="true"><g '+ST+'><path d="M10 130H310"/><path d="M20 120H72L80 104M30 120V132M46 120V132M62 120V132"/><path '+BG+' d="M96 82V36H150V82"/><path d="M88 36H158M104 44H142V80"/><path '+BG+' d="M150 82H236Q244 82 244 90V110H150Z"/><path d="M212 82V60"/><circle '+BG+' cx="122" cy="100" r="30"/><circle cx="122" cy="100" r="10"/><circle '+BG+' cx="222" cy="114" r="16"/><circle cx="222" cy="114" r="5"/></g><circle cx="123" cy="29" r="5" fill="#D6A461"/></svg>',
-depot:'<svg viewBox="0 0 320 170" aria-hidden="true"><g '+ST+'><path d="M10 140H310"/><path d="M30 140V62L150 34L270 62V140"/><path d="M56 140V78M110 140V78M164 140V78M56 112H164M56 80H164"/><path d="M64 112V94H86V112M118 112V96H140V112M64 140V122H86V140M118 80V64H140V80"/><path d="M220 140V92M226 132H262V112H248L242 98H226"/><path d="M220 134H194"/><circle '+BG+' cx="234" cy="136" r="6"/><circle '+BG+' cx="256" cy="136" r="6"/></g><rect x="195" y="110" width="24" height="22" rx="2" fill="#D6A461"/></svg>',
-baby:'<svg viewBox="0 0 320 170" aria-hidden="true"><g '+ST+'><path d="M10 140H310"/><path d="M30 140V40H190V140M50 128V70H130V128M144 140V76H176V140M54 100H126"/><path d="M30 40L40 56L50 40L60 56L70 40L80 56L90 40L100 56L110 40L120 56L130 40L140 56L150 40L160 56L170 40L180 56L190 40"/><path '+BG+' d="M206 100H274Q274 124 252 124H228Q206 124 206 100Z"/><path d="M274 100L290 76H300M224 124L216 132M262 124L270 132"/><circle '+BG+' cx="216" cy="132" r="8"/><circle '+BG+' cx="270" cy="132" r="8"/><path d="M62 100V86H78V100M92 100V80H104V100"/></g><path d="M206 100A36 36 0 0 1 242 64V100Z" fill="#D6A461"/></svg>',
-shop:'<svg viewBox="0 0 320 170" aria-hidden="true"><g '+ST+'><path d="M10 150H310"/><path d="M110 20H170Q182 20 182 32V138Q182 150 170 150H110Q98 150 98 138V32Q98 20 110 20Z"/><path d="M108 40H136V70H108ZM144 40H172V70H144ZM108 78H136V108H108Z"/><path d="M220 150V112H272V150ZM220 124H272"/></g><rect x="144" y="78" width="28" height="30" rx="2" fill="#D6A461"/><rect x="108" y="120" width="64" height="14" rx="7" fill="#D6A461"/></svg>'};
-
-const $=s=>document.querySelector(s),root=document.documentElement;
-let lang='tr';try{lang=localStorage.getItem('ut-lang')||'tr'}catch(e){}
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const arrow='<svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
-let cur=-1;
-function setScene(i){if(i===cur||!T[lang].scenes[i])return;cur=i;const s=T[lang].scenes[i],sx=$('#sx');sx.classList.remove('on');void sx.offsetWidth;$('#st').textContent=s[0];$('#sd').textContent=s[1];sx.classList.add('on');$('#route').querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-current',j===i?'step':'false')})}
-function render(){
- const L=T[lang];root.lang=lang;
- document.querySelectorAll('[data-i]').forEach(el=>{const v=L[el.dataset.i];if(v!=null)el.textContent=v});
- $('#lang').textContent=lang==='tr'?'EN':'TR';$('#lang').setAttribute('aria-label',lang==='tr'?'Switch to English':'Türkçeye geç');
- $('#areaList').innerHTML=L.areas.map(a=>'<article class="area">'+ICON[a[0]]+'<h3>'+esc(a[1])+'</h3>'+(a[2]?'<p class="sub">'+esc(a[2])+'</p>':'')+'<p>'+esc(a[3])+'</p>'+(a[4].length?'<div class="links">'+a[4].map(l=>l[1]?'<a href="'+esc(l[1])+'">'+esc(l[0])+'<span>'+arrow+'</span></a>':'<em>'+esc(l[0])+' · '+esc(L.soon)+'</em>').join('')+'</div>':'')+'</article>').join('');
- $('#tl').innerHTML=L.tl.map(t=>'<li><b>'+esc(t[0])+'</b><h4>'+esc(t[1])+'</h4><p>'+esc(t[2])+'</p></li>').join('');
- $('#apList').innerHTML=L.ap.map(a=>'<div><h3>'+esc(a[0])+'</h3><p>'+esc(a[1])+'</p></div>').join('');
- const rt=$('#route');rt.querySelectorAll('button').forEach(b=>b.remove());
- L.scenes.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=s[2]||s[0];b.style.left=(i/7*100)+'%';b.dataset.n=i;rt.appendChild(b)});
- const c=cur;cur=-1;setScene(c<0?0:c);
-}
-render();
-$('#lang').addEventListener('click',()=>{lang=lang==='tr'?'en':'tr';try{localStorage.setItem('ut-lang',lang)}catch(e){}render()});
-const menu=$('#menu'),sheet=$('#sheet');
-menu.addEventListener('click',()=>{const o=sheet.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
-sheet.addEventListener('click',e=>{if(e.target.closest('a')){sheet.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
-$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#mail').textContent);$('#ok').textContent=T[lang]['ct.copied']}catch(e){const r=document.createRange();r.selectNodeContents($('#mail'));const s=getSelection();s.removeAllRanges();s.addRange(r)}});
-
-const hd=$('#hd'),hero=$('#hero');
-const onScroll=()=>hd.classList.toggle('solid',scrollY>hero.offsetHeight-80||sheet.classList.contains('open'));
-addEventListener('scroll',onScroll,{passive:true});menu.addEventListener('click',onScroll);onScroll();
-requestAnimationFrame(()=>document.body.classList.add('ready'));
-
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const DPR=Math.min(devicePixelRatio||1,2);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+gsap.registerPlugin(ScrollTrigger,SplitText);
+const mqRM=matchMedia('(prefers-reduced-motion: reduce)');let RM=mqRM.matches;
 const clamp=x=>x<0?0:x>1?1:x,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,lerp=(a,b,t)=>a+(b-a)*t;
 
+/* ---------- text: the page ships in Turkish; render() swaps the strings in place ---------- */
+let lang='tr';try{lang=localStorage.getItem('ut-lang')||'tr'}catch(e){}
+if(!T[lang])lang='tr';
+const str=(L,k)=>k in L?L[k]:k.split('.').reduce((o,p)=>o==null?o:o[p],L);
+const I=$$('[data-i]'),langB=$('#lang');
+function render(){
+ const L=T[lang];root.lang=lang;document.title=L.title;
+ for(const el of I){const v=str(L,el.dataset.i);if(v!=null&&el.textContent!==v)el.textContent=v}
+ langB.textContent=lang==='tr'?'EN':'TR';langB.setAttribute('aria-label',lang==='tr'?'Switch to English':'Türkçeye geç');
+ $('nav.main').setAttribute('aria-label',L['nav.label']);
+}
+langB.addEventListener('click',()=>{
+ lang=lang==='tr'?'en':'tr';try{localStorage.setItem('ut-lang',lang)}catch(e){}
+ const go=()=>{endIntro();render();ScrollTrigger.refresh()};
+ if(!RM&&document.startViewTransition)document.startViewTransition(go);else go();
+});
+render();
+
+/* ---------- header and mobile menu ---------- */
+const hd=$('#hd'),hero=$('#hero'),menu=$('#menu'),sheet=$('#sheet'),veil=$('#veil');
+let heroH=hero.offsetHeight,menuOpen=false,menuT=0;
+const onScroll=()=>hd.classList.toggle('solid',menuOpen||scrollY>heroH-80);
+// the header stays part of the sheet's surface until the sheet has rolled up, then changes back without a fade of its own
+function dropHeader(){
+ clearTimeout(menuT);if(menuOpen||!hd.classList.contains('mopen'))return;
+ hd.classList.add('nt');hd.classList.remove('mopen');hd.offsetWidth;requestAnimationFrame(()=>hd.classList.remove('nt'));
+}
+sheet.addEventListener('transitionend',e=>{if(e.target===sheet&&/clip-path/.test(e.propertyName))dropHeader()});
+function setMenu(o,refocus){
+ if(o===menuOpen)return;menuOpen=o;
+ sheet.classList.toggle('open',o);veil.classList.toggle('open',o);root.classList.toggle('lock',o);
+ menu.setAttribute('aria-expanded',o);onScroll();
+ clearTimeout(menuT);if(o)hd.classList.add('mopen');else menuT=setTimeout(dropHeader,RM?0:200);   // the timer is only a fallback
+ if(o)sheet.querySelector('a').focus({preventScroll:true});else if(refocus)menu.focus({preventScroll:true});
+}
+menu.addEventListener('click',()=>setMenu(!menuOpen));
+veil.addEventListener('click',()=>setMenu(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen)setMenu(false,true)});
+document.addEventListener('focusin',e=>{if(menuOpen&&!sheet.contains(e.target)&&!hd.contains(e.target))setMenu(false)});
+matchMedia('(min-width:861px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
+addEventListener('scroll',onScroll,{passive:true});
+
+/* ---------- in-page navigation ----------
+   Short hops scroll; a jump that would drag the whole value chain past cuts through a brief cover instead. */
+const story=$('#chain'),stage=$('#stage'),cutEl=$('#cut');
+let st=null,cutTl=null;
+const bgOf=el=>{const c=getComputedStyle(el.id==='top'?hero:el).backgroundColor;return /^rgba\(.*, 0\)$|^transparent$/.test(c)?getComputedStyle(document.body).backgroundColor:c};
+function secY(el){
+ if(el.id==='top')return 0;if(el===story)return st.start;
+ const top=el.getBoundingClientRect().top+scrollY,pad=parseFloat(getComputedStyle(el).paddingTop)||0;
+ return Math.max(0,Math.min(Math.round(top-Math.max(0,112-pad)),ScrollTrigger.maxScroll(window)));
+}
+function cut(y,bg){
+ if(RM){root.classList.add('cutting');scrollTo(0,y);onScroll();hd.offsetWidth;requestAnimationFrame(()=>root.classList.remove('cutting'));return}
+ cutEl.style.background=bg;if(cutTl)cutTl.kill();root.classList.add('cutting');
+ cutTl=gsap.timeline({onComplete(){root.classList.remove('cutting')}})
+  .to(cutEl,{opacity:1,duration:.12,ease:'none'})
+  .add(()=>{scrollTo(0,y);ScrollTrigger.update();snap();onScroll()})
+  .to(cutEl,{opacity:0,duration:.24,ease:'power1.out'},'+=.05');
+}
+function goTo(el){
+ const a=scrollY,b=secY(el),through=Math.min(Math.max(a,b),st.end)-Math.max(Math.min(a,b),st.start);
+ if(through>innerHeight*1.5)cut(b,bgOf(el));else scrollTo({top:b,behavior:RM?'auto':'smooth'});
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');
+ if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ const el=document.getElementById(a.getAttribute('href').slice(1));if(!el)return;
+ e.preventDefault();setMenu(false);goTo(el);
+ if(location.hash!==a.hash)try{history.pushState(null,'',a.hash)}catch(e){}
+ if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','-1');
+ el.focus({preventScroll:true});
+});
+
+/* ---------- copy address ---------- */
+const copyB=$('#copy'),okEl=$('#ok'),mail=$('#mail');let copyT=0;
+copyB.addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(mail.textContent);copyB.classList.add('done');okEl.textContent=T[lang]['ct.copied'];
+  clearTimeout(copyT);copyT=setTimeout(()=>{copyB.classList.remove('done');okEl.textContent=''},2000)}
+ catch(e){const r=document.createRange();r.selectNodeContents(mail);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+});
+
 /* ---------- hero globe ---------- */
-const gc=$('#gc'),gx=gc.getContext('2d');let GW=0,GH=0;
-const rad=Math.PI/180,HUB=[36.8,34.6];
+const globeEl=$('#globe'),gb=$('#gb'),gc=$('#gc'),gx=gc.getContext('2d'),rad=Math.PI/180,HUB=[39.93,32.86];
+let GW=0,GH=0,DPR=1,GR=1,GCX=0,GCY=0,GOX=0,GOY=0,CW=0,CH=0,cl=1,sl=0;
+const cp=Math.cos(24*rad),sp=Math.sin(24*rad);
 const ORIG=[[44.7,37.8],[44.2,28.6],[45.5,9.2],[-23.9,-46.3],[-32.9,-60.6],[31.2,121.5],[22.3,114.2],[19,72.8],[29.9,-90.1]];
 const vec=(la,lo)=>[Math.cos(la*rad)*Math.cos(lo*rad),Math.cos(la*rad)*Math.sin(lo*rad),Math.sin(la*rad)];
-const ROUTES=ORIG.map((o,ri)=>{const a=vec(o[0],o[1]),b=vec(HUB[0],HUB[1]);const om=Math.acos(Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2])));const pts=[];for(let i=0;i<=60;i++){const t=i/60,s=Math.sin(om),k1=Math.sin((1-t)*om)/s,k2=Math.sin(t*om)/s,h=1+Math.min(.1,om*.05)*Math.sin(Math.PI*t);pts.push([(a[0]*k1+b[0]*k2)*h,(a[1]*k1+b[1]*k2)*h,(a[2]*k1+b[2]*k2)*h])}return {pts,src:a,ph:ri/ORIG.length}});
-function gsize(){const r=gc.getBoundingClientRect();GW=r.width;GH=r.height;gc.width=GW*DPR;gc.height=GH*DPR}
-function proj(v,l0,p0,R,cx,cy){const cl=Math.cos(l0),sl=Math.sin(l0),cp=Math.cos(p0),sp=Math.sin(p0);
- const x1=v[0]*cl+v[1]*sl,y1=-v[0]*sl+v[1]*cl,z1=v[2],depth=x1*cp+z1*sp,up=-x1*sp+z1*cp;
- return [cx+y1*R,cy-up*R,depth>0||(y1*y1+up*up)>1,depth]}
-function globe(t){
- const W=GW,H=GH,m=W<760;gx.setTransform(DPR,0,0,DPR,0,0);gx.clearRect(0,0,W,H);
- const R=m?Math.min(W*.6,H*.3):Math.min(W*.36,H*.6),cx=m?W*.5:W*.7,cy=m?H*.37:H*.5;
- const l0=(28+38*Math.sin(t/26000))*rad,p0=24*rad;
- const g=gx.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);g.addColorStop(0,'#303235');g.addColorStop(1,'#1B1C1D');
- gx.fillStyle=g;gx.beginPath();gx.arc(cx,cy,R,0,7);gx.fill();
- gx.strokeStyle='rgba(243,243,243,.10)';gx.lineWidth=1;
- const line=(fn,n)=>{gx.beginPath();let pen=false;for(let i=0;i<=n;i++){const p=proj(fn(i/n),l0,p0,R,cx,cy);if(p[3]>0){pen?gx.lineTo(p[0],p[1]):gx.moveTo(p[0],p[1]);pen=true}else pen=false}gx.stroke()};
- for(let lo=-180;lo<180;lo+=20)line(u=>vec(-90+180*u,lo),60);
- for(let la=-60;la<=60;la+=20)line(u=>vec(la,-180+360*u),120);
- gx.strokeStyle='rgba(243,243,243,.22)';gx.beginPath();gx.arc(cx,cy,R,0,7);gx.stroke();
- ROUTES.forEach(r=>{
-  gx.strokeStyle='rgba(214,164,97,.6)';gx.lineWidth=1.3;gx.beginPath();let pen=false;
-  const P=r.pts.map(v=>proj(v,l0,p0,R,cx,cy));
-  P.forEach(p=>{if(p[2]){pen?gx.lineTo(p[0],p[1]):gx.moveTo(p[0],p[1]);pen=true}else pen=false});gx.stroke();
-  const s=proj(r.src,l0,p0,R,cx,cy);if(s[3]>0){gx.fillStyle='rgba(214,164,97,.85)';gx.beginPath();gx.arc(s[0],s[1],2.4,0,7);gx.fill()}
-  if(!RM)for(let k=0;k<2;k++){const u=((t/9000)+r.ph+k*.5)%1,p=P[Math.floor(u*(P.length-1))];if(p[2]){gx.fillStyle='#D6A461';gx.beginPath();gx.arc(p[0],p[1],3,0,7);gx.fill()}}
- });
- const h=proj(vec(HUB[0],HUB[1]),l0,p0,R,cx,cy);
- if(h[3]>0){const pu=RM?0:(t%2400)/2400;gx.strokeStyle='rgba(214,164,97,'+(1-pu)*.7+')';gx.lineWidth=1.5;gx.beginPath();gx.arc(h[0],h[1],6+pu*22,0,7);gx.stroke();gx.fillStyle='#D6A461';gx.beginPath();gx.arc(h[0],h[1],6,0,7);gx.fill()}
- const sc=m?gx.createLinearGradient(0,H*.5,0,H):gx.createLinearGradient(0,0,W*.72,0);
- sc.addColorStop(0,m?'rgba(33,35,34,0)':'rgba(33,35,34,.92)');sc.addColorStop(m?.35:.55,'rgba(33,35,34,'+(m?.85:.8)+')');sc.addColorStop(1,m?'rgba(33,35,34,.95)':'rgba(33,35,34,0)');
- gx.fillStyle=sc;gx.fillRect(0,0,W,H);
+const HUBV=vec(HUB[0],HUB[1]);
+const RT_DUR=.6,RT_GAP=.05,RT_END=RT_DUR+RT_GAP*(ORIG.length-1);
+const ROUTES=ORIG.map((o,ri)=>{const a=vec(o[0],o[1]),b=HUBV;const om=Math.acos(Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2])));const pts=[];for(let i=0;i<=60;i++){const t=i/60,s=Math.sin(om),k1=Math.sin((1-t)*om)/s,k2=Math.sin(t*om)/s,h=1+Math.min(.1,om*.05)*Math.sin(Math.PI*t);pts.push([(a[0]*k1+b[0]*k2)*h,(a[1]*k1+b[1]*k2)*h,(a[2]*k1+b[2]*k2)*h])}return {pts,src:a,ph:ri/ORIG.length,om,at:0}});
+[...ROUTES].sort((a,b)=>a.om-b.om).forEach((r,i)=>{r.at=i*RT_GAP});   // nearest origin reaches the hub first
+// coastlines and graticule, decoded once to unit vectors
+const xyz=(n,at)=>{const o=new Float32Array(n*3);for(let i=0;i<n;i++){const v=at(i);o[3*i]=v[0];o[3*i+1]=v[1];o[3*i+2]=v[2]}return o};
+const LD=self.__utLand||{q:1,l:[],t:[]};delete self.__utLand;
+const unpack=r=>{let x=0,y=0;return xyz(r.length/2,i=>{x+=r[2*i];y+=r[2*i+1];return vec(y/LD.q,x/LD.q)})};
+const LAND=LD.l.map(unpack),TRK=LD.t.map(unpack),GRAT=[];
+for(let lo=-180;lo<180;lo+=20)GRAT.push(xyz(61,i=>vec(-90+3*i,lo)));
+for(let la=-60;la<=60;la+=20)GRAT.push(xyz(121,i=>vec(la,-180+3*i)));
+// entrance state; the defaults are the finished picture, so nothing depends on the intro running
+const E={grat:1,land:1,rt:RT_END,hub:1,trav:1};
+function gsize(){
+ const w=hero.clientWidth,h=hero.clientHeight,d=Math.min(devicePixelRatio||1,2);
+ if(w===GW&&h===GH&&d===DPR)return false;
+ GW=w;GH=h;DPR=d;
+ const m=w<760;GR=m?Math.min(w*.6,h*.3):Math.min(w*.36,h*.6);GCX=m?w*.5:w*.7;GCY=m?h*.37:h*.5;
+ // the canvases cover only the globe (routes arc up to a tenth above the surface), not the whole hero
+ const e=GR*1.12+4;GOX=Math.max(0,Math.floor(GCX-e));GOY=Math.max(0,Math.floor(GCY-e));CW=Math.min(w,Math.ceil(GCX+e))-GOX;CH=Math.min(h,Math.ceil(GCY+e))-GOY;
+ for(const c of [gb,gc]){c.width=CW*d;c.height=CH*d;Object.assign(c.style,{left:GOX+'px',top:GOY+'px',width:CW+'px',height:CH+'px'})}
+ // the sphere itself never changes, so it is painted once here; globe() only redraws the lines
+ const bx=gb.getContext('2d'),g=bx.createRadialGradient(GCX-GR*.35,GCY-GR*.4,GR*.1,GCX,GCY,GR);g.addColorStop(0,'#303235');g.addColorStop(1,'#1B1C1D');
+ bx.setTransform(d,0,0,d,-GOX*d,-GOY*d);bx.fillStyle=g;bx.beginPath();bx.arc(GCX,GCY,GR,0,7);bx.fill();bx.strokeStyle='#505255';bx.lineWidth=1;bx.stroke();
+ return true;
 }
-gsize();
-let heroOn=true;const io=new IntersectionObserver(e=>{heroOn=e[0].isIntersecting});io.observe(hero);
-(function loop(t){if(heroOn)globe(t);if(!RM)requestAnimationFrame(loop)})(performance.now());
+const proj=v=>{const x1=v[0]*cl+v[1]*sl,y=v[1]*cl-v[0]*sl,d=x1*cp+v[2]*sp,u=v[2]*cp-x1*sp;return [GCX+y*GR,GCY-u*GR,d>0||y*y+u*u>1,d]};
+// a line on the sphere; where it passes behind the globe it is cut exactly at the limb
+function line(o){
+ let py=0,pu=0,pd=0,pen=false;
+ for(let j=0,n=o.length;j<n;j+=3){
+  const a=o[j],b=o[j+1],c=o[j+2],x1=a*cl+b*sl,y=b*cl-a*sl,d=x1*cp+c*sp,u=c*cp-x1*sp;
+  if(j&&(d>0)!==(pd>0)){const t=pd/(pd-d),ey=py+(y-py)*t,eu=pu+(u-pu)*t,k=GR/Math.hypot(ey,eu);
+   if(d>0){gx.moveTo(GCX+ey*k,GCY-eu*k);pen=true}else{gx.lineTo(GCX+ey*k,GCY-eu*k);pen=false}}
+  if(d>0){if(pen)gx.lineTo(GCX+y*GR,GCY-u*GR);else{gx.moveTo(GCX+y*GR,GCY-u*GR);pen=true}}
+  py=y;pu=u;pd=d;
+ }
+}
+const dot=(x,y,r)=>{gx.beginPath();gx.arc(x,y,r,0,7);gx.fill()};
+function globe(t){
+ const R=GR,l0=(28+38*Math.sin(t/26000))*rad;
+ cl=Math.cos(l0);sl=Math.sin(l0);
+ gx.setTransform(DPR,0,0,DPR,-GOX*DPR,-GOY*DPR);gx.clearRect(GOX,GOY,CW,CH);
+ gx.lineWidth=1;gx.lineJoin='bevel';
+ if(E.grat>0){gx.globalAlpha=E.grat;gx.strokeStyle='#37393C';gx.beginPath();GRAT.forEach(line);gx.stroke()}
+ if(E.land>0){gx.globalAlpha=E.land;gx.strokeStyle='#7B7E82';gx.beginPath();LAND.forEach(line);gx.stroke();
+  gx.strokeStyle='#D6A461';gx.lineWidth=1.3;gx.beginPath();TRK.forEach(line);gx.stroke()}
+ for(const r of ROUTES){
+  const pr=1-Math.pow(1-clamp((E.rt-r.at)/RT_DUR),3);if(pr<=0)continue;
+  const P=r.pts.map(proj),f=pr*60,n=Math.floor(f);
+  gx.globalAlpha=1;gx.strokeStyle='#907248';gx.lineWidth=1.3;gx.beginPath();let pen=false;
+  for(let q=0;q<=n;q++){const p=P[q];if(p[2]){pen?gx.lineTo(p[0],p[1]):gx.moveTo(p[0],p[1]);pen=true}else pen=false}
+  if(n<60&&pen&&P[n+1][2]){const a=P[n],b=P[n+1];gx.lineTo(a[0]+(b[0]-a[0])*(f-n),a[1]+(b[1]-a[1])*(f-n))}
+  gx.stroke();
+  const s=proj(r.src);if(s[3]>0){gx.globalAlpha=clamp(pr*5);gx.fillStyle='#BC9159';dot(s[0],s[1],2.4)}
+  if(!RM&&E.trav>0){gx.globalAlpha=E.trav;gx.fillStyle='#D6A461';for(let q=0,nq=r.om>.25?2:1;q<nq;q++){const u=((t/9000)+r.ph+q*.5)%1,p=P[Math.floor(u*60)];if(p[2])dot(p[0],p[1],3)}}
+ }
+ const h=proj(HUBV);
+ if(h[3]>0&&E.hub>0){const hr=Math.max(4,R*.0116),pu=RM?0:(t%2400)/2400;
+  gx.globalAlpha=E.hub*(1-pu)*.7;gx.strokeStyle='#D6A461';gx.lineWidth=1.5;gx.beginPath();gx.arc(h[0],h[1],hr+pu*R*.043,0,7);gx.stroke();
+  gx.globalAlpha=E.hub;gx.fillStyle='#D6A461';dot(h[0],h[1],hr*(.7+.3*E.hub))}
+ gx.globalAlpha=1;
+}
+let heroOn=true,looping=false;
+const frame=time=>globe(time*1000);
+const setLoop=()=>{const want=heroOn&&!RM;if(want!==looping){looping=want;if(want)gsap.ticker.add(frame);else gsap.ticker.remove(frame)}};
+new IntersectionObserver(e=>{heroOn=e[0].isIntersecting;setLoop()}).observe(hero);
+
+/* ---------- hero entrance: the globe assembles while the headline rises, once per visit ---------- */
+const h1=$('.hero h1');let intro=null,split=null;
+function unsplit(){if(split){const s=split;split=null;s.revert();h1.classList.remove('split')}}
+function endIntro(){if(intro){const t=intro;intro=null;t.progress(1)}unsplit()}
+function startIntro(){
+ if(RM||scrollY>innerHeight*.4)return;
+ Object.assign(E,{grat:0,land:0,rt:0,hub:0,trav:0});
+ intro=gsap.timeline({defaults:{ease:'power2.out'},onComplete(){intro=null}})
+  .fromTo(gb,{opacity:0},{opacity:1,duration:.7,clearProps:'opacity'},0)
+  .fromTo(globeEl,{scale:.965,transformOrigin:GCX+'px '+GCY+'px'},{scale:1,duration:.7,clearProps:'all'},0)
+  .to(E,{grat:1,duration:.6},.15).to(E,{land:1,duration:.7},.3)
+  .to(E,{rt:RT_END,duration:RT_END,ease:'none'},.5).to(E,{hub:1,duration:.45},.5+RT_DUR*.8).to(E,{trav:1,duration:.6},.3+RT_END)
+  .from('.hero .in p,.hero .btns,.hero .cue',{autoAlpha:0,duration:.25,ease:'power1.out',clearProps:'all'},.32);
+ h1.classList.add('split');
+ split=SplitText.create(h1,{type:'lines',mask:'lines',linesClass:'hl',autoSplit:true,onSplit(s){
+  const d=document.createElement('i');d.className='hd';s.lines[s.lines.length-1].appendChild(d);
+  return gsap.from(s.lines,{yPercent:120,duration:.8,ease:'power3.out',stagger:.09,onComplete(){requestAnimationFrame(unsplit)}})}});
+}
 
 /* ---------- value chain: one continuous, scroll-scrubbed panorama ---------- */
-const story=$('#chain'),stage=$('#stage'),world=$('#world'),HZ=620;
-const X=[0,1500,3000,4500,6000,7500,9000,10580],CAM0=-700,P_IN=.04,P_CAM=.82,P_LOGO0=.85,P_LOGO1=.97;
+const world=$('#world'),HZ=620;
+// scroll distance per phase, in viewport heights: approach, the seven moves between stops, hold, parcel-to-logo, rest
+const SEG=[20,385,15,95,35],SPAN=SEG[0]+SEG[1]+SEG[2]+SEG[3]+SEG[4];
+const X=[0,1500,3000,4500,6000,7500,9000,10580],CAM0=-700,P_IN=SEG[0]/SPAN,P_CAM=P_IN+SEG[1]/SPAN,P_LOGO0=P_CAM+SEG[2]/SPAN,P_LOGO1=P_LOGO0+SEG[3]/SPAN;
+const stopAt=n=>P_IN+(P_CAM-P_IN)*n/7;
+story.dataset.stops=X.map((_,n)=>stopAt(n).toFixed(4)).concat(P_LOGO0.toFixed(4),P_LOGO1.toFixed(4)).join(' ');
 let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
 const out=[];
 const P=(d,ax,c)=>out.push('<path class="dw'+(c?' '+c:'')+'" pathLength="1" d="'+d+'" data-x="'+ax+'"/>');
@@ -424,7 +640,7 @@ for(let x=-1400;x<900;x+=110+rnd()*90){const h=26+rnd()*18,y=HZ-30;far+='<path d
 for(let i=0;i<4;i++){const x=1150+i*230,y=HZ-40,h=150+i%2*30;far+='<path d="M'+x+' '+y+'V'+(y-h)+'M'+x+' '+(y-h)+'l0 -58M'+x+' '+(y-h)+'l50 30M'+x+' '+(y-h)+'l-50 30"/>'}
 {let x=2700;while(x<4900){const w=50+rnd()*60,h=60+rnd()*140;far+='<path d="M'+x.toFixed(0)+' '+(HZ-34)+'V'+(HZ-34-h).toFixed(0)+'H'+(x+w).toFixed(0)+'V'+(HZ-34)+'"/>';x+=w+8+rnd()*30}}
 out.push('<g id="far" class="far">'+far+'</g>');
-out.push('<path class="dw" style="stroke-dashoffset:0" d="M-4000 '+HZ+'H14000"/>');
+out.push('<path class="dw" style="stroke-dasharray:none" d="M-4000 '+HZ+'H14000"/>');
 // 1 Tarım
 for(let i=-7;i<=7;i++)P('M'+i*28+' '+HZ+'L'+i*330+' 1700',-500+Math.abs(i)*25,'f');
 for(let j=0;j<15;j++){const x=-600+j*50+rnd()*14,h=130+rnd()*95,sw=(rnd()-.5)*34,tx=x+sw,ty=HZ-h;let d='M'+x+' '+HZ+'Q'+(x+sw*.3)+' '+(HZ-h*.5)+' '+tx+' '+ty;for(let g=0;g<5;g++){const yy=ty-g*13,s2=g%2?1:-1;d+='M'+tx+' '+yy+'Q'+(tx+s2*13)+' '+(yy-3)+' '+(tx+s2*9)+' '+(yy-17)+'Q'+(tx+s2*2)+' '+(yy-11)+' '+tx+' '+yy+'M'+(tx+s2*9)+' '+(yy-17)+'L'+(tx+s2*14)+' '+(yy-34)}d+='M'+tx+' '+ty+'V'+(ty-62);P(d,x)}
@@ -453,9 +669,9 @@ P('M4240 '+HZ+'V668H5150',4200);
 P('M4300 '+HZ+'V300M4440 '+HZ+'V300',4220);P('M4300 470L4440 390M4300 390L4440 470',4300);
 P('M4030 300H4570',4150);P('M4300 300L4370 214L4440 300M4370 214L4030 300M4370 214L4570 300',4260);
 for(let c=0;c<4;c++)for(let r=0;r<3-(c===3?1:0);r++){const x=4620+c*96,y=HZ-38*(r+1);P('M'+x+' '+y+'h92v36h-92ZM'+(x+23)+' '+(y+6)+'v24M'+(x+46)+' '+(y+6)+'v24M'+(x+69)+' '+(y+6)+'v24',4480+c*60+r*30,'k')}
-out.push('<path id="cab" class="dw" style="stroke-dashoffset:0;opacity:0" d=""/><rect id="trol" width="30" height="10" style="fill:var(--sln);opacity:0"/><rect id="box" class="gf" width="90" height="38" rx="3" data-x="3880" data-f="1"/>');
+out.push('<path id="cab" class="dw" style="stroke-dasharray:none;opacity:0" d=""/><rect id="trol" width="30" height="10" style="fill:var(--sln);opacity:0"/><rect id="box" class="gf" width="90" height="38" rx="3" data-x="3880" data-f="1"/>');
 // 5 Otomotiv: tractor and farm equipment at the dealer
-P('M5640 '+HZ+'V400H6360V'+HZ+'M5620 400H6380',5560,'f');
+P('M5640 '+HZ+'V400H6360V'+HZ+'M5620 400H6380',5560,'k f');
 P([5730,5820,5910,6000,6090,6180,6270].map(x=>'M'+x+' 400V'+HZ).join(''),5640,'f');
 out.push('<g id="trac">');
 P('M5640 590H5776L5800 548M5660 590V612M5690 590V612M5720 590V612M5750 590V612',5600);
@@ -471,7 +687,8 @@ P('M7150 '+HZ+'V420H7650V'+HZ,7080,'k');
 P('M7150 420'+[...Array(20)].map((_,i)=>'L'+(7162.5+i*25)+' '+(i%2?420:446)).join('')+'L7650 420',7120);
 P('M7190 600V490H7470V600ZM7520 '+HZ+'V500H7600V'+HZ+'M7200 545H7460M7200 575H7460',7160);
 P('M7214 545V523H7238V545M7256 545V515H7272V545M7300 545V527H7330V545M7360 545V519H7376V545M7404 545V525H7436V545M7224 575V555H7250V575M7290 575V561H7322V575M7380 575V553H7400V575',7200);
-out.push('<text class="gf" data-x="7240" data-f="1" x="7400" y="404" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="600" font-size="40" style="fill:var(--sln)">kidsnjoy</text>');
+P('M7340 420V406M7460 420V406',7220);
+out.push('<use href="#kj" data-x="7240" data-f="1" x="7280" y="306" width="240" height="100.2" style="opacity:0"/>');
 out.push('<g id="pram">');
 P('M7690 552H7810Q7810 590 7772 590H7728Q7690 590 7690 552Z',7300,'k');
 P('M7810 552L7836 512H7852M7720 590L7710 604M7780 590L7792 604',7340);
@@ -506,58 +723,120 @@ out.push('</g>');
 out.push('<path id="gr" pathLength="1" d="M-900 642H10887" style="fill:none;stroke:#D6A461;stroke-dasharray:1 1;stroke-dashoffset:1"/><circle id="gh" r="6" cy="642" style="fill:#D6A461"/>');
 world.innerHTML=out.join('');
 
-const DR=[...world.querySelectorAll('[data-x]')].map(el=>({el,x:+el.dataset.x,f:!!el.dataset.f,k:-1}));
+const DR=[...world.querySelectorAll('[data-x]')].map(el=>({el,x:+el.dataset.x,f:!!el.dataset.f,fl:el.classList.contains('k'),k:-1}));
 const $w=id=>world.querySelector('#'+id);
 const pram=$w('pram'),farG=$w('far'),ship=$w('ship'),box=$w('box'),cab=$w('cab'),trol=$w('trol'),trac=$w('trac'),fk=$w('fk'),fork=$w('fork'),van=$w('van'),parcel=$w('parcel'),gr=$w('gr'),gh=$w('gh');
-const scrim=$('#scrim'),gdot=$('#gdot'),slogo=$('#slogo'),sx=$('#sx'),route=$('#route'),rfill=$('#rfill'),idot=$('#idot'),fdot=$('#fdot'),strd=slogo.querySelector('text'),wr=$('#wr');
-let SW=0,SH=0,vw=1000,vh=1000,y0=0;
+const hud=$('#hud'),gdot=$('#gdot'),slogo=$('#slogo'),rfill=$('#rfill'),idot=$('#idot'),wr=$('#wr');
+const caps=$$('#sx .cap'),RB=$$('#route button');
+const PARCEL=[10872,596,30,24];   // the parcel at the door, in world units (its group is shifted by 1500)
+let SW=0,SH=0,vw=1000,vh=1000,y0=0,PO=0,GD=30,A=[0,0,0,0],B=[0,0];
 function layout(){
- SW=stage.clientWidth;SH=stage.clientHeight;vw=Math.max(1000*SW/SH,720);vh=vw*SH/SW;y0=HZ-(SW<SH?.53:.58)*vh;
- world.setAttribute('stroke-width',(1.6*vw/SW).toFixed(2));gr.style.strokeWidth=(2.4*vw/SW).toFixed(2);
- const lw=Math.min(SW*.7,600),ls=lw/640;Object.assign(slogo.style,{left:(SW-lw)/2+'px',top:(SH/2-115*ls)+'px',width:lw+'px',height:210*ls+'px'});
+ SW=stage.clientWidth;SH=stage.clientHeight;vw=Math.max(880*SW/SH,720);vh=vw*SH/SW;y0=HZ-(SW<SH?.53:.6)*vh;PO=SW<SH?-110:0;
+ const s=SW/vw;
+ world.setAttribute('stroke-width',(1.6/s).toFixed(2));gr.style.strokeWidth=(2.4/s).toFixed(2);
+ const lw=Math.min(SW*.7,600),ls=lw/640,lx=(SW-lw)/2,ly=SH/2-115*ls;
+ Object.assign(slogo.style,{left:lx+'px',top:ly+'px',width:lw+'px',height:210*ls+'px'});
+ // parcel -> logo dot in stage pixels; the camera rests on the last stop while this plays, so both ends are fixed
+ GD=30*ls;gdot.style.width=gdot.style.height=GD+'px';
+ A=[(PARCEL[0]-X[7])*s+SW/2,(PARCEL[1]-y0)*s,PARCEL[2]*s,PARCEL[3]*s];B=[lx+242*ls,ly+43*ls];
 }
 // scroll progress -> camera; each stop eases in and out so the move breathes without stopping
-const camAt=q=>{if(q<=0)return CAM0;if(q<P_IN)return lerp(CAM0,X[0],ease(q/P_IN));const u=clamp((q-P_IN)/(P_CAM-P_IN))*7,k=Math.min(6,Math.floor(u)),f=u-k;return lerp(X[k],X[k+1],.45*f+.55*ease(f))};
-const prog=()=>{const r=story.getBoundingClientRect(),span=story.offsetHeight-SH;return span>0?clamp(-r.top/span):0};
+const io2=f=>f<.5?2*f*f:1-2*(1-f)*(1-f);
+const sceneAt=q=>Math.round(clamp((q-P_IN)/(P_CAM-P_IN))*7);
+const camAt=q=>{if(q<=0)return CAM0;if(q<P_IN)return lerp(CAM0,X[0],ease(q/P_IN));const u=clamp((q-P_IN)/(P_CAM-P_IN))*7,k=Math.min(6,Math.floor(u)),f=u-k;return lerp(X[k],X[k+1],.4*f+.6*io2(f))};
+let cur=-1,nDone=-1,lastGone=null,lastFin=null,lastPe=-1;
+function setScene(i){
+ if(i===cur)return;cur=i;
+ caps.forEach((c,j)=>c.classList.toggle('on',j===i));
+ RB.forEach((b,j)=>{b.classList.toggle('on',j===i);if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+}
+const shift=(el,x,y)=>{const v='translate('+x.toFixed(1)+' '+y.toFixed(1)+')';if(el._t!==v){el._t=v;el.setAttribute('transform',v)}};
 function draw(p){
- const cam=camAt(Math.min(p,P_CAM)),vbx=cam-vw/2;
+ // reduced motion: no travel and no drawing; each stop is shown finished, and the closing is the finished logo
+ const cam=RM?X[sceneAt(p)]:camAt(Math.min(p,P_CAM)),bt=(cam-X[3])/650,vbx=cam-vw/2+(PO&&bt>-1&&bt<1?PO*(1-bt*bt)*(1-bt*bt):0);
  world.setAttribute('viewBox',vbx.toFixed(1)+' '+y0.toFixed(1)+' '+vw.toFixed(1)+' '+vh.toFixed(1));
- if(!RM)farG.setAttribute('transform','translate('+(cam*.5).toFixed(1)+' 0)');
+ shift(farG,cam*.5,0);
  const edge=vbx+vw*.94,span=vw*.3;
- for(const d of DR){const k=Math.round(clamp((edge-d.x)/span)*200)/200;if(k!==d.k){d.k=k;if(d.f)d.el.style.opacity=k;else d.el.style.strokeDashoffset=1-ease(k)}}
+ for(const d of DR){const k=RM?1:Math.round(clamp((edge-d.x)/span)*200)/200;if(k!==d.k){d.k=k;if(d.f)d.el.style.opacity=Math.min(1,k*3);else{d.el.style.strokeDashoffset=1-ease(k);if(d.fl)d.el.style.fillOpacity=Math.min(1,k*4)}}}
  const c=(a,b)=>clamp((cam-a)/(b-a));
- ship.setAttribute('transform','translate('+(150*c(900,2300)).toFixed(1)+' 0)');
- const ly=ease(c(4100,4430)),lx=ease(c(4430,4760)),bx=4120+250*lx,by=573-190*ly;
- box.setAttribute('x',bx-45);box.setAttribute('y',by-19);trol.setAttribute('x',bx-15);trol.setAttribute('y',296);
- cab.setAttribute('d','M'+(bx-8)+' 306V'+(by-19)+'M'+(bx+8)+' 306V'+(by-19));const co=c(3980,4100);cab.style.opacity=co;trol.style.opacity=co;
- trac.setAttribute('transform','translate('+(-320*(1-ease(c(5350,5980)))).toFixed(1)+' 0)');
- pram.setAttribute('transform','translate('+(160*(1-ease(c(6950,7480)))).toFixed(1)+' 0)');
- fk.setAttribute('transform','translate('+(130*(1-ease(c(8550,8980)))).toFixed(1)+' 0)');fork.setAttribute('transform','translate(0 '+(-58*ease(c(8980,9280))).toFixed(1)+')');
- van.setAttribute('transform','translate('+(240*ease(c(10240,10560))).toFixed(1)+' 0)');
+ shift(ship,150*c(900,2300),0);
+ const ly=ease(c(4100,4430)),lx=ease(c(4430,4760)),bx=4120+250*lx,by=573-190*ly,bk=bx.toFixed(1)+' '+by.toFixed(1);
+ if(box._k!==bk){box._k=bk;box.setAttribute('x',bx-45);box.setAttribute('y',by-19);trol.setAttribute('x',bx-15);trol.setAttribute('y',296);
+  cab.setAttribute('d','M'+(bx-8)+' 306V'+(by-19)+'M'+(bx+8)+' 306V'+(by-19))}
+ const co=c(3980,4100);if(cab._o!==co){cab._o=co;cab.style.opacity=co;trol.style.opacity=co}
+ shift(trac,-320*(1-ease(c(5350,5980))),0);
+ shift(pram,160*(1-ease(c(6950,7480))),0);
+ shift(fk,130*(1-ease(c(8550,8980))),0);shift(fork,0,-58*ease(c(8980,9280)));
+ shift(van,240*ease(c(10240,10560)),0);
  parcel.style.opacity=c(10540,10578);
  const fr=clamp((cam-CAM0)/(X[7]-CAM0)),hx=-900+(10887+900)*fr;gr.style.strokeDashoffset=1-fr;gh.setAttribute('cx',hx.toFixed(1));gh.style.opacity=fr<.995?1:0;
- rfill.style.width=(clamp(cam/X[7])*100)+'%';
- route.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('done',cam>=X[j]-200));
+ rfill.style.transform='scaleX('+clamp(cam/X[7]).toFixed(4)+')';
+ let nd=0;while(nd<8&&cam>=X[nd]-200)nd++;
+ if(nd!==nDone){nDone=nd;RB.forEach((b,j)=>b.classList.toggle('done',j<nd))}
  setScene(Math.max(0,Math.min(7,Math.round(cam/1500))));
  // closing: the parcel becomes the dot of the logo
- const pe=clamp((p-P_LOGO0)/(P_LOGO1-P_LOGO0)),fade=1-clamp(pe/.3);
- world.style.opacity=fade;sx.style.opacity=fade;scrim.style.opacity=fade;route.style.opacity=fade;route.style.visibility=fade>0?'visible':'hidden';
- if(pe>0){
-  const a=parcel.getBoundingClientRect(),b=idot.getBoundingClientRect(),s=stage.getBoundingClientRect(),u=ease(clamp(pe/.45)),arrived=u>=1;
-  Object.assign(gdot.style,{display:arrived?'none':'block',left:(lerp(a.left,b.left,u)-s.left)+'px',top:(lerp(a.top,b.top,u)-s.top)+'px',width:lerp(a.width,b.width,u)+'px',height:lerp(a.height,b.height,u)+'px',borderRadius:lerp(2,b.width/2,u)+'px'});
-  idot.setAttribute('opacity',arrived?1:0);
- }else{gdot.style.display='none';idot.setAttribute('opacity',0)}
- wr.setAttribute('width',(680*ease(clamp((pe-.32)/.4))).toFixed(1));
- const t2=clamp((pe-.78)/.2);fdot.setAttribute('opacity',t2);strd.style.opacity=t2;
+ const pr=clamp((p-P_LOGO0)/(P_LOGO1-P_LOGO0)),pe=RM?(pr>.15?1:0):pr,gone=pe>.02,fin=pe>.8;
+ if(gone!==lastGone){lastGone=gone;story.classList.toggle('closing',gone)}
+ if(fin!==lastFin){lastFin=fin;slogo.classList.toggle('fin',fin)}
+ if(pe!==lastPe){lastPe=pe;
+  const u=ease(clamp(pe/.45)),fly=pe>0&&u<1;
+  if(fly){const w=lerp(A[2],GD,u),h=lerp(A[3],GD,u);
+   gdot.style.transform='translate('+lerp(A[0],B[0],u).toFixed(2)+'px,'+lerp(A[1],B[1],u).toFixed(2)+'px) scale('+(w/GD).toFixed(4)+','+(h/GD).toFixed(4)+')';
+   gdot.style.borderRadius=lerp(6.7,50,u).toFixed(1)+'%/'+lerp(8.3,50,u).toFixed(1)+'%'}
+  gdot.style.display=fly?'block':'none';
+  idot.setAttribute('opacity',pe>0&&!fly?1:0);
+  wr.setAttribute('width',(680*ease(clamp((pe-.32)/.4))).toFixed(1))}
 }
+// the scroll position sets a target; the picture follows it on GSAP's ticker with frame-rate-independent easing
+let pv=0,target=0,awake=false;
+const TAU=120;
+const step=(time,dt)=>{
+ if(RM)pv=target;else{pv+=(target-pv)*(1-Math.exp(-Math.min(dt,64)/TAU));if(Math.abs(target-pv)<.00012)pv=target}
+ draw(pv);
+ if(pv===target){awake=false;gsap.ticker.remove(step)}
+};
+const wake=()=>{if(!awake){awake=true;gsap.ticker.add(step)}};
+function snap(){pv=target=st?st.progress:0;draw(pv)}
+root.classList.add('js');   // the story is hidden until this point, so a failed script leaves no empty stage
 layout();
-let pv=0,first=true,running=false;
-const tick=()=>{const target=prog();pv=RM||first?target:pv+(target-pv)*.14;first=false;if(Math.abs(target-pv)<.0002)pv=target;draw(pv);if(pv!==target)requestAnimationFrame(tick);else running=false};
-const kick=()=>{if(!running){running=true;requestAnimationFrame(tick)}};
-addEventListener('scroll',kick,{passive:true});
-addEventListener('resize',()=>{gsize();if(RM)globe(0);layout();first=true;kick()});
-route.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n,q=P_IN+(P_CAM-P_IN)*n/7;scrollTo({top:story.offsetTop+q*(story.offsetHeight-SH),behavior:RM?'auto':'smooth'})});
-kick();
+st=ScrollTrigger.create({trigger:story,start:'top top',end:()=>'+='+(story.offsetHeight-stage.offsetHeight),
+ onUpdate(self){const far=Math.abs(self.progress-target)*(self.end-self.start)>innerHeight*1.2;target=self.progress;if(far)snap();else wake()},
+ onRefresh(){layout();snap()}});
+snap();
+document.getElementById('route').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const n=+b.dataset.n,y=Math.round(st.start+stopAt(n)*(st.end-st.start));
+ if(Math.abs(n-cur)>2)cut(y,getComputedStyle(story).backgroundColor);else scrollTo({top:y,behavior:RM?'auto':'smooth'});
+});
+
+/* ---------- lower sections: two purposeful moments, each once; nothing slides in ---------- */
+const mm=gsap.matchMedia();
+mm.add('(prefers-reduced-motion: no-preference)',()=>{
+ // 1. the journey line fills with gold as it is read
+ const tl=$('#tl'),lis=[...tl.children];let tops=[],TH=1;
+ const mark=self=>{const y=self.progress*TH;lis.forEach((li,i)=>li.classList.toggle('hit',tops[i]<=y))};
+ tl.classList.add('live');
+ gsap.fromTo(tl,{'--fill':0},{'--fill':1,ease:'none',scrollTrigger:{trigger:tl,start:'top 72%',end:'bottom 72%',scrub:true,onUpdate:mark,
+  onRefresh(self){TH=tl.offsetHeight;const dy=(parseFloat(getComputedStyle(lis[0],'::before').top)||0)+6;tops=lis.map(li=>li.offsetTop+dy);mark(self)}}});
+ // 2. each card's illustration draws itself the first time it is seen
+ const seen=new WeakSet(),cards=$$('.area');
+ const parts=c=>[...c.querySelectorAll('.ic g>*')],golds=c=>[...c.querySelectorAll('.ic svg>[fill="#D6A461"]')];
+ cards.forEach(c=>{parts(c).forEach(p=>{let n=0;try{n=p.getTotalLength()}catch(e){}if(n){p._n=n;gsap.set(p,{strokeDasharray:n+1,strokeDashoffset:n+1})}});gsap.set(golds(c),{opacity:0})});
+ const play=els=>els.forEach((c,i)=>{if(seen.has(c))return;seen.add(c);
+  gsap.to(parts(c).filter(p=>p._n),{strokeDashoffset:0,duration:.9,ease:'power2.out',stagger:.03,delay:i*.08,clearProps:'strokeDasharray,strokeDashoffset'});
+  gsap.to(golds(c),{opacity:1,duration:.4,ease:'power1.out',delay:i*.08+.5,clearProps:'opacity'})});
+ ScrollTrigger.batch(cards,{start:'top 86%',onEnter:play,onEnterBack:play});
+ return()=>{tl.classList.remove('live');lis.forEach(li=>li.classList.remove('hit'))};
+});
+
+/* ---------- start ---------- */
+gsize();
+startIntro();root.classList.remove('pre');
+if(RM)globe(0);
+setLoop();onScroll();
+mqRM.addEventListener('change',e=>{RM=e.matches;if(RM){endIntro();globe(0)}setLoop();snap()});
+addEventListener('resize',()=>{heroH=hero.offsetHeight;onScroll();if(gsize()&&!looping)globe(0);layout();snap()});
+document.fonts&&document.fonts.ready.then(()=>ScrollTrigger.refresh());
 }
 </script>
 </body>
